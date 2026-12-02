@@ -1,0 +1,646 @@
+<section class="main-page" [class.landing-mode]="!isAppPage">
+  <!-- PORTADA INICIAL DE PANTALLA COMPLETA AMB 1 SOLA FOTO FIXA DE FONS (NOMÉS EN WEB PÚBLICA) -->
+  <header class="fullscreen-cover" *ngIf="showFullscreenCover">
+    <!-- NOM DE LA WEB EN MIG DE LA PÀGINA I SLOGAN ORIGINAL FIX -->
+    <div class="hero-center">
+      <h1 class="hero-brand">AVISA</h1>
+      <p class="hero-slogan">{{ 'HOME.HERO_SLOGAN' | translate }}</p>
+    </div>
+
+    <div class="cover-scroll-hint" (click)="scrollToContent()" role="button" [attr.aria-label]="'HOME.SCROLL_DOWN' | translate" [title]="'HOME.SCROLL_DOWN' | translate">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- LANDING PÚBLICA (NOMÉS WEB): HERO, FRANJA I COM FUNCIONA        -->
+  <!-- Les accions es fan a l'app: aquí només s'explica i s'instal·la -->
+  <!-- ============================================================== -->
+  <ng-container *ngIf="!isAppPage">
+    <header class="lp-hero">
+      <div class="lp-hero-inner">
+        <div class="lp-hero-copy">
+          <p class="lp-mono lp-status"><span class="lp-dot" aria-hidden="true"></span>{{ 'LANDING.EYEBROW' | translate }}</p>
+          <h1 class="lp-title">AVISA</h1>
+          <p class="lp-subtitle">{{ 'LANDING.SUBTITLE' | translate }}</p>
+          <p class="lp-desc">{{ 'LANDING.DESC' | translate }}</p>
+
+          <div class="lp-actions">
+            <button type="button" class="lp-btn lp-btn-red" (click)="instalarApp()">
+              {{ 'LANDING.CTA_INSTALL' | translate }}
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 21h14"></path>
+              </svg>
+            </button>
+            <button type="button" class="lp-btn lp-btn-ghost" (click)="anarAComFunciona()">
+              {{ 'LANDING.CTA_HOW' | translate }}
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+
+          <dl class="lp-stats">
+            <div><dt class="lp-mono">{{ 'LANDING.STAT1_L' | translate }}</dt><dd>{{ 'LANDING.STAT1_V' | translate }}</dd></div>
+            <div><dt class="lp-mono">{{ 'LANDING.STAT2_L' | translate }}</dt><dd>{{ 'LANDING.STAT2_V' | translate }}</dd></div>
+            <div><dt class="lp-mono">{{ 'LANDING.STAT3_L' | translate }}</dt><dd>{{ 'LANDING.STAT3_V' | translate }}</dd></div>
+          </dl>
+        </div>
+
+        <!-- Maqueta de l'app sobre un arc roig (decorativa) -->
+        <div class="lp-visual" aria-hidden="true">
+          <div class="lp-arch"></div>
+          <div class="lp-phone">
+            <div class="lp-phone-bar"><span>AVISA</span><i></i></div>
+            <div class="lp-phone-card">
+              <span class="lp-chip">{{ 'LANDING.MOCK_TAG' | translate }}</span>
+              <strong>{{ 'LANDING.MOCK_TITLE' | translate }}</strong>
+              <small>{{ 'LANDING.MOCK_META' | translate }}</small>
+            </div>
+            <p class="lp-phone-label">{{ 'LANDING.MOCK_OFFERS' | translate }}</p>
+            <div class="lp-phone-offer" *ngFor="let n of [0, 1]" [class.dim]="n === 1">
+              <span class="lp-avatar">{{ n === 0 ? 'LS' : 'FC' }}</span>
+              <span class="lp-offer-name">{{ n === 0 ? ('LANDING.MOCK_PRO' | translate) : 'Fontanals Climent' }}<small>★ 4.9</small></span>
+              <span class="lp-offer-price">{{ n === 0 ? ('LANDING.MOCK_PRICE' | translate) : '95 €' }}</span>
+            </div>
+            <div class="lp-phone-cta">{{ 'LANDING.MOCK_ACCEPT' | translate }}</div>
+            <div class="lp-phone-nav"><i></i><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="lp-band" aria-label="AVISA">
+      <div class="lp-band-inner">
+        <span class="lp-mono">{{ 'LANDING.BAND_L' | translate }}</span>
+        <p class="lp-band-text">{{ 'LANDING.BAND_T' | translate }}</p>
+      </div>
+    </section>
+
+    <section class="lp-how" id="com-funciona">
+      <div class="lp-how-inner">
+        <p class="lp-mono lp-mono-red">{{ 'LANDING.HOW_L' | translate }}</p>
+        <h2 class="lp-h2">{{ 'LANDING.HOW_T' | translate }}</h2>
+        <ol class="lp-steps">
+          <li>
+            <span class="lp-step-n lp-mono">01</span>
+            <h3>{{ 'LANDING.STEP1_T' | translate }}</h3>
+            <p>{{ 'LANDING.STEP1_D' | translate }}</p>
+          </li>
+          <li>
+            <span class="lp-step-n lp-mono">02</span>
+            <h3>{{ 'LANDING.STEP2_T' | translate }}</h3>
+            <p>{{ 'LANDING.STEP2_D' | translate }}</p>
+          </li>
+          <li>
+            <span class="lp-step-n lp-mono">03</span>
+            <h3>{{ 'LANDING.STEP3_T' | translate }}</h3>
+            <p>{{ 'LANDING.STEP3_D' | translate }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </ng-container>
+
+  <!-- CONTINGUT PRINCIPAL DE LA PLATAFORMA (VISUALITZAT EN FER SCROLL) -->
+  <div class="dashboard-body">
+    <!-- ============================================================== -->
+    <!-- INICI DE L'APP: salutació, accions ràpides i novetats           -->
+    <!-- ============================================================== -->
+    <ng-container *ngIf="isAppPage">
+    <header class="welcome-simple" aria-label="Salutació">
+      <h1 class="welcome-simple-title">
+        <ng-container *ngIf="authService.isLoggedIn(); else guestWelcomeTitle">
+          {{ 'HOME.WELCOME_USER_TITLE' | translate: { nom: getUserName() } }}
+        </ng-container>
+        <ng-template #guestWelcomeTitle>
+          {{ 'HOME.WELCOME_GUEST_TITLE' | translate }}
+        </ng-template>
+      </h1>
+      <p class="welcome-simple-sub">
+        {{ (authService.isLoggedIn() ? 'HOME.WELCOME_USER_SUB' : 'HOME.WELCOME_GUEST_SUB') | translate }}
+      </p>
+    </header>
+
+    <!-- Accions ràpides segons el rol: la primera és l'acció principal -->
+    <nav class="app-accions" [attr.aria-label]="'HOME.ACCIONS_RAPIDES' | translate">
+      <a
+        *ngFor="let a of accionsRapides; let first = first"
+        class="app-accio"
+        [class.app-accio-principal]="first"
+        [routerLink]="a.ruta"
+        [queryParams]="a.query || null"
+      >
+        <span class="app-accio-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ng-container [ngSwitch]="a.icon">
+              <g *ngSwitchCase="'plus'"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></g>
+              <g *ngSwitchCase="'llista'"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="m9 14 2 2 4-4"></path></g>
+              <g *ngSwitchCase="'cerca'"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></g>
+              <g *ngSwitchCase="'maleta'"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></g>
+              <g *ngSwitchCase="'campana'"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></g>
+              <g *ngSwitchCase="'escut'"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></g>
+              <g *ngSwitchCase="'usuari'"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></g>
+              <g *ngSwitchCase="'entrar'"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></g>
+              <g *ngSwitchCase="'eina'"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></g>
+            </ng-container>
+          </svg>
+        </span>
+        <span class="app-accio-text">
+          <strong>{{ a.titol | translate }}</strong>
+          <small>{{ a.desc | translate }}</small>
+        </span>
+      </a>
+    </nav>
+    </ng-container>
+
+    <div *ngIf="noticeMessage" class="notice-banner">
+      <span>{{ noticeMessage }}</span>
+      <button type="button" class="btn-dismiss" (click)="noticeMessage = ''" aria-label="Tancar avís">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+
+
+    <!-- Novetats del mercat: el que a cada rol li interessa veure primer -->
+    <section class="app-novetats" *ngIf="isAppPage && novetatsMercat.items.length > 0">
+      <div class="app-novetats-head">
+        <h2>{{ novetatsMercat.titol | translate }}</h2>
+        <a [routerLink]="getNavUrl('/tasques-ofertes')" [queryParams]="{ tipus: novetatsMercat.tipus }">
+          {{ 'HOME.VEURE_TOT' | translate }} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul class="app-novetats-list">
+        <li *ngFor="let n of novetatsMercat.items">
+          <a class="app-novetat" [routerLink]="n.ruta" [queryParams]="n.query || null">
+            <span class="app-novetat-cat">{{ ('CATEGORIES.' + n.categoria) | translate }}</span>
+            <span class="app-novetat-titol">{{ n.titol }}</span>
+            <span class="app-novetat-preu" *ngIf="n.preu">{{ n.preu }}</span>
+            <svg class="app-novetat-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- PROFESSIONALS DE CONFIANÇA RECOMANATS                           -->
+    <!-- Selecció honesta: verificats, amb perfil omplert i ordenats per -->
+    <!-- valoració real. Sense puntuacions inventades ni rotació automàtica. -->
+    <!-- ============================================================== -->
+    <section class="pros-section" id="professionals-recomanats" *ngIf="prosRecomanats.length > 0">
+      <div class="pros-head">
+        <div>
+          <span class="carousel-eyebrow">{{ 'HOME.PRO_CAROUSEL_EYEBROW' | translate }}</span>
+          <h2 class="pros-title">{{ 'HOME.PRO_CAROUSEL_TITLE' | translate }}</h2>
+          <p class="pros-sub">{{ 'HOME.PROS_SUBTITLE' | translate }}</p>
+        </div>
+        <a [routerLink]="getNavUrl('/sobre-nosaltres')" class="pros-see-all">
+          {{ 'HOME.PROS_SEE_ALL' | translate }} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <ul class="pros-grid">
+        <li *ngFor="let pro of prosRecomanats">
+          <a class="pro-card" [routerLink]="[getNavUrl('/perfil'), pro.id]" [attr.aria-label]="getNomComercial(pro)">
+            <div class="pro-card-top">
+              <img *ngIf="getProFotoPerfil(pro) as foto; else inicials" class="pro-avatar" [src]="foto" alt="" width="52" height="52" loading="lazy" />
+              <ng-template #inicials>
+                <span class="pro-avatar" [style.background]="getCompanyLogo(pro).bg" [style.color]="getCompanyLogo(pro).color" aria-hidden="true">
+                  {{ getCompanyLogo(pro).initial }}
+                </span>
+              </ng-template>
+              <div class="pro-id">
+                <h3 class="pro-name">{{ getNomComercial(pro) }}</h3>
+                <span class="pro-cat">{{ ('CATEGORIES.' + getProSpeciality(pro)) | translate }}</span>
+              </div>
+            </div>
+
+            <p class="pro-bio">{{ pro.bio }}</p>
+
+            <div class="pro-card-foot">
+              <span class="pro-verified">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                {{ 'HOME.PRO_CAROUSEL_VERIFIED_BADGE' | translate }}
+              </span>
+              <ng-container *ngIf="getRatingInfo(pro) as r; else nouPro">
+                <span class="pro-rating">
+                  <span class="pro-star" aria-hidden="true">★</span> {{ r.mitjana }}
+                  <small>· {{ r.total === 1 ? ('HOME.PROS_REVIEWS_ONE' | translate) : ('HOME.PROS_REVIEWS' | translate: { count: r.total }) }}</small>
+                </span>
+              </ng-container>
+              <ng-template #nouPro><span class="pro-new">{{ 'HOME.PROS_NEW' | translate }}</span></ng-template>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+      <p class="pros-criteri">{{ 'HOME.PROS_CRITERI' | translate }}</p>
+    </section>
+
+    <!-- Peu de l'app: informació secundària i preferències, fora de la navegació -->
+    <footer class="app-peu" *ngIf="isAppPage">
+      <nav class="app-peu-links" [attr.aria-label]="'HOME.MES_INFO' | translate">
+        <a [routerLink]="getNavUrl('/sobre-nosaltres')">{{ 'NAV.COMUNITAT_PROFESSIONALS' | translate }}</a>
+        <a [routerLink]="getNavUrl('/blog')">{{ 'NAV.BLOG_GUIES' | translate }}</a>
+        <a [routerLink]="getNavUrl('/termes')">{{ 'HOME.TERMES' | translate }}</a>
+        <a [routerLink]="getNavUrl('/privacitat')">{{ 'HOME.PRIVACITAT' | translate }}</a>
+      </nav>
+      <app-lang-picker></app-lang-picker>
+      <a class="app-peu-powered" href="https://jaumetur.es" target="_blank" rel="noopener">Powered by <span>jaumetur.es</span></a>
+    </footer>
+
+    <ng-container *ngIf="!isAppPage">
+    <!-- ============================================================== -->
+    <!-- SECCIÓ 1: QUÈ ÉS I PER A QUÈ SERVEIX AVISA (PROPÒSIT I SEO)     -->
+    <!-- ============================================================== -->
+    <section class="seo-feature-section" id="que-es-avisa">
+      <div class="section-badge-tag">{{ 'HOME.SEO_BADGE' | translate }}</div>
+      <h2 class="seo-section-title">{{ 'HOME.SEO_TITLE' | translate }}</h2>
+      <p class="seo-section-intro">
+        {{ 'HOME.SEO_INTRO' | translate }}
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </div>
+          <h3>{{ 'HOME.FEATURE_1_TITLE' | translate }}</h3>
+          <p>
+            {{ 'HOME.FEATURE_1_DESC' | translate }}
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <h3>{{ 'HOME.FEATURE_2_TITLE' | translate }}</h3>
+          <p>
+            {{ 'HOME.FEATURE_2_DESC' | translate }}
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3>{{ 'HOME.FEATURE_3_TITLE' | translate }}</h3>
+          <p>
+            {{ 'HOME.FEATURE_3_DESC' | translate }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECCIÓ 2: EXPERIÈNCIA SINCRONITZADA AMB L'APP MÒBIL            -->
+    <!-- ============================================================== -->
+    <section class="app-sync-banner">
+      <div class="app-sync-content">
+        <span class="sync-tag">{{ 'HOME.APP_BADGE' | translate }}</span>
+        <h2>{{ 'HOME.APP_TITLE' | translate }}</h2>
+        <p>
+          {{ 'HOME.APP_DESC' | translate }}
+        </p>
+        <div class="sync-highlights">
+          <div class="highlight-item">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.APP_F1' | translate }}</span>
+          </div>
+          <div class="highlight-item">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.APP_F2' | translate }}</span>
+          </div>
+          <div class="highlight-item">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.APP_F3' | translate }}</span>
+          </div>
+        </div>
+        <div class="sync-actions">
+          <button type="button" class="btn-sync-action" (click)="onNovaTasca()">{{ 'NAV.TASQUES_OFERTES' | translate }}</button>
+          <button type="button" class="btn-sync-secondary" (click)="onAnarRegistreClient()">{{ 'NAV.CREAR_COMPTE_REGISTRE' | translate }}</button>
+          <button *ngIf="!pwaService.isStandalone()" type="button" class="btn-sync-pwa" (click)="pwaService.openInstallGuide()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>{{ 'PWA.INSTALL_BTN' | translate }}</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECCIÓ 3: BENEFICIS SEGONS EL TEU PERFIL (CLIENT I PRO)        -->
+    <!-- ============================================================== -->
+    <section class="roles-showcase-section">
+      <div class="role-box pro-role-box">
+        <div class="role-box-header">
+          <span class="role-badge pro-badge">{{ 'HOME.ROLES_PRO_BADGE' | translate }}</span>
+          <h3>{{ 'HOME.ROLES_PRO_TITLE' | translate }}</h3>
+          <p>{{ 'HOME.ROLES_PRO_DESC' | translate }}</p>
+        </div>
+        <ul class="role-benefits-list">
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.ROLES_PRO_F1' | translate }}</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.ROLES_PRO_F2' | translate }}</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.ROLES_PRO_F3' | translate }}</span>
+          </li>
+        </ul>
+        <div class="pro-role-actions">
+          <button type="button" class="btn-role-action pro-btn" (click)="onPublicarOferta()">{{ 'HOME.ROLES_PRO_BTN' | translate }}</button>
+          <a routerLink="/sobre-nosaltres" class="btn-community-link">
+            <span>{{ 'HOME.ROLES_PRO_COMMUNITY' | translate }}</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="role-box client-role-box">
+        <div class="role-box-header">
+          <span class="role-badge client-badge">{{ 'HOME.ROLES_CLIENT_BADGE' | translate }}</span>
+          <h3>{{ 'HOME.ROLES_CLIENT_TITLE' | translate }}</h3>
+          <p>{{ 'HOME.ROLES_CLIENT_DESC' | translate }}</p>
+        </div>
+        <ul class="role-benefits-list">
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.ROLES_CLIENT_F1' | translate }}</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.ROLES_CLIENT_F2' | translate }}</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>{{ 'HOME.ROLES_CLIENT_F3' | translate }}</span>
+          </li>
+        </ul>
+        <button type="button" class="btn-role-action" (click)="onNovaTasca()">{{ 'HOME.ROLES_CLIENT_BTN' | translate }}</button>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECCIÓ 4: BLOG I GUIA D'EXPERTS (OPTIMITZACIÓ SEO)             -->
+    <!-- ============================================================== -->
+    <section class="blog-seo-section" id="blog-avisa">
+      <div class="blog-header-group">
+        <div>
+          <span class="section-badge-tag">{{ 'HOME.BLOG_SECTION_BADGE' | translate }}</span>
+          <h2 class="seo-section-title">{{ 'HOME.BLOG_SECTION_TITLE' | translate }}</h2>
+          <p class="seo-section-intro">
+            {{ 'HOME.BLOG_SECTION_SUB' | translate }}
+          </p>
+        </div>
+        <a routerLink="/blog" class="btn-all-blog-link">
+          <span>{{ 'HOME.VIEW_ALL_ARTICLES' | translate }}</span>
+        </a>
+      </div>
+
+      <div class="blog-grid">
+        <article class="blog-card" *ngFor="let article of articlesBlog">
+          <div class="blog-card-media" [routerLink]="['/article', article.id]" style="cursor: pointer;">
+            <img [src]="article.imatge" [alt]="article.titol" loading="lazy" />
+            <span class="blog-category-tag">{{ article.categoria | translate }}</span>
+          </div>
+          <div class="blog-card-content">
+            <div class="blog-meta">
+              <span>{{ article.data }}</span>
+              <span>•</span>
+              <span>{{ article.tempsLectura }}</span>
+            </div>
+            <h3 [routerLink]="['/article', article.id]" style="cursor: pointer;">{{ article.titol }}</h3>
+            <p>{{ article.resum }}</p>
+            <a [routerLink]="['/article', article.id]" class="btn-read-article">
+              <span>{{ 'HOME.READ_MORE' | translate }}</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECCIÓ: OPINIONS I VALORACIONS REALS DE CLIENTS               -->
+    <!-- ============================================================== -->
+    <section class="seo-feature-section reviews-feature-section" id="ressenyes-clients">
+      <div class="section-badge-tag">{{ 'HOME.REVIEWS_BADGE' | translate }}</div>
+      <h2 class="seo-section-title">{{ 'HOME.REVIEWS_TITLE' | translate }}</h2>
+      <p class="seo-section-intro">
+        {{ 'HOME.REVIEWS_INTRO' | translate }}
+      </p>
+
+      <div class="reviews-home-grid">
+        <div class="review-home-card" *ngFor="let r of ressenyesDestacades">
+          <div class="review-stars-row">
+            <span class="star-gold" *ngFor="let s of [1,2,3,4,5]">
+              <svg viewBox="0 0 24 24" width="13" height="13" [attr.fill]="s <= r.puntuacio ? '#f59e0b' : '#d1d5db'" style="vertical-align: -1px; margin-right: 1px;" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </span>
+            <span class="rating-badge-small">{{ r.puntuacio }}.0</span>
+          </div>
+          <p class="review-home-comment">“{{ r.descripcio }}”</p>
+          <div class="review-home-footer">
+            <div class="review-client-icon">{{ (r.clientNom || 'C').charAt(0) }}</div>
+            <div class="review-client-meta">
+              <strong class="client-name-bold">
+                <a [routerLink]="['/perfil', r.clientNom]" class="user-inline-link" title="Veure perfil de {{ r.clientNom }}">{{ r.clientNom || 'Client AVISA' }}</a>
+              </strong>
+              <span class="pro-assigned-note">Servei de <a [routerLink]="['/perfil', r.treballadorNom]" class="user-inline-link font-medium" title="Veure perfil de {{ r.treballadorNom }}">{{ r.treballadorNom }}</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECCIÓ 5: BANNER DE PROPAGANDA / CONVERSIÓ (CTA)               -->
+    <!-- ============================================================== -->
+    <section class="cta-propaganda-banner">
+      <div class="cta-banner-content">
+        <span class="cta-tag">{{ 'HOME.CTA_BANNER_TAG' | translate }}</span>
+        <h2>{{ 'HOME.CTA_BANNER_TITLE' | translate }}</h2>
+        <p>
+          {{ 'HOME.CTA_BANNER_DESC' | translate }}
+        </p>
+        <div class="cta-buttons-row">
+          <button *ngIf="isAppPage" type="button" class="btn-cta-main" (click)="onNovaTasca()">
+            {{ 'HOME.CTA_BANNER_BTN_MARKET' | translate }}
+          </button>
+          <button *ngIf="!isAppPage" type="button" class="btn-cta-main" (click)="instalarApp()">
+            {{ 'LANDING.CTA_INSTALL' | translate }}
+          </button>
+          <button type="button" class="btn-cta-secondary" (click)="onAnarRegistreProfessional()">
+            {{ 'HOME.CTA_BANNER_BTN_PRO' | translate }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- SECCIÓ 6: PEU DE PÀGINA (FOOTER SEO INSTITUCIONAL)             -->
+    <!-- ============================================================== -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="footer-brand">
+            <span class="footer-badge">AV</span>
+            <span class="footer-logo-text">AVISA</span>
+          </div>
+          <p class="footer-desc">
+            {{ 'FOOTER.DESC' | translate }}
+          </p>
+          <span class="footer-status-pill">{{ 'FOOTER.STATUS_247' | translate }}</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>{{ 'FOOTER.POPULAR_SERVICES' | translate }}</h4>
+          <ul>
+            <li><span>{{ 'CATEGORIES.Reformes' | translate }}</span></li>
+            <li><span>{{ 'CATEGORIES.Electricitat' | translate }}</span></li>
+            <li><span>{{ 'CATEGORIES.Lampisteria' | translate }}</span></li>
+            <li><span>{{ 'CATEGORIES.Pintura' | translate }}</span></li>
+            <li><span>{{ 'CATEGORIES.Climatització' | translate }}</span></li>
+            <li><span>{{ 'CATEGORIES.Fusteria' | translate }}</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>{{ 'FOOTER.NAV_AREAS' | translate }}</h4>
+          <ul>
+            <li><a routerLink="/tasques-ofertes">{{ 'NAV.TASQUES_OFERTES' | translate }}</a></li>
+            <li><a routerLink="/tasques-ofertes" [queryParams]="{ tipus: 'incidencies' }">{{ 'TASQUES_OFERTES.FILTER_INCIDENCIES' | translate }}</a></li>
+            <li><a routerLink="/tasques-ofertes" [queryParams]="{ tipus: 'ofertes' }">{{ 'TASQUES_OFERTES.FILTER_OFFERS' | translate }}</a></li>
+            <li><a routerLink="/sobre-nosaltres">{{ 'NAV.COMUNITAT_PROFESSIONALS' | translate }}</a></li>
+            <li><a routerLink="/registre" [queryParams]="{ rol: 'PROFESSIONAL' }">{{ 'COMMON.PROFESSIONAL' | translate }}</a></li>
+            <li><a routerLink="/registre" [queryParams]="{ rol: 'CLIENT' }">{{ 'COMMON.CLIENT' | translate }}</a></li>
+            <li><a routerLink="/blog">{{ 'NAV.BLOG' | translate }}</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>{{ 'FOOTER.SECURITY_LEGAL' | translate }}</h4>
+          <ul>
+            <li><span>{{ 'HOME.FEATURE_2_TITLE' | translate }}</span></li>
+            <li><span>{{ 'FOOTER.STATUS_247' | translate }}</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>{{ 'FOOTER.RIGHTS' | translate }}</p>
+        <!-- Crèdit discret de l'autor -->
+        <a class="footer-powered" href="https://jaumetur.es" target="_blank" rel="noopener">
+          <span class="footer-powered-label">Powered by</span>
+          <span class="footer-powered-brand">jaumetur.es</span>
+          <span class="footer-powered-cta">{{ 'FOOTER.POWERED_CTA' | translate }} ↗</span>
+        </a>
+      </div>
+    </footer>
+    </ng-container>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓ I CONTACTE POST-PETICIÓ (PETICIÓ ENVIADA) -->
+  <div class="modal-backdrop" *ngIf="peticioExitDades" (click)="tancarModalPeticioExit()">
+    <div class="modal-dialog modal-peticio-exit-dialog" (click)="$event.stopPropagation()">
+      <header class="modal-header exit-modal-header">
+        <div class="exit-success-circle">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="exit-header-titles">
+          <h2>{{ 'TASQUES_OFERTES.PETICIO_ENVIADA_TITLE' | translate }}</h2>
+          <p class="exit-modal-sub">{{ 'TASQUES_OFERTES.PETICIO_ENVIADA_SUBTITLE' | translate }}</p>
+        </div>
+        <button type="button" class="btn-close-modal" (click)="tancarModalPeticioExit()" [attr.aria-label]="'COMMON.TANCAR' | translate">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="modal-body exit-modal-body">
+        <!-- Targeta resum de la petició confirmada -->
+        <div class="exit-offer-summary">
+          <div class="exit-offer-badge">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 4px;" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            {{ 'TASQUES_OFERTES.AGREED_NATURE' | translate }}
+          </div>
+          <h3 class="exit-offer-title">{{ peticioExitDades.titol }}</h3>
+          <div class="exit-offer-meta">
+            <span class="exit-pro-info">
+              <strong>{{ 'TASQUES_OFERTES.PRO_WHO_OFFERS' | translate }}</strong> {{ peticioExitDades.professional }}
+            </span>
+            <span class="exit-price-pill">{{ peticioExitDades.preu }}</span>
+          </div>
+        </div>
+
+        <!-- La sol·licitud queda pendent: el contacte només es mostra quan el professional l'accepta -->
+        <div class="exit-contact-section">
+          <p class="exit-contact-intro">
+            {{ 'TASQUES_OFERTES.PETICIO_PENDENT_PROMPT' | translate }}
+          </p>
+        </div>
+      </div>
+
+      <footer class="modal-footer exit-modal-footer">
+        <button type="button" class="btn-exit-close" (click)="tancarModalPeticioExit()">{{ 'COMMON.TANCAR' | translate }}</button>
+        <button type="button" class="btn-exit-view-task" *ngIf="peticioExitDades.tascaId" (click)="anarTascaPeticio(peticioExitDades.tascaId)">
+          {{ 'TASQUES_OFERTES.VEURE_TASCA' | translate }} →
+        </button>
+      </footer>
+    </div>
+  </div>
+</section>

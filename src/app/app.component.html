@@ -1,4 +1,7 @@
-<div class="shell" [class.theme-app-dark]="isAppPage || isAppMode" [class.has-solid-header]="isScrolled" [class.sidebar-open]="menuObert && isScrolled" [class.not-home-page]="!isHomePage" [class.has-bottom-nav]="showBottomNav">
+<div class="shell" [class.theme-app-dark]="isAppPage || isAppMode" [class.has-solid-header]="isScrolled" [class.not-home-page]="!isHomePage" [class.has-bottom-nav]="mostrarBarraInferior" [class.is-landing]="isLanding" [class.web-header]="!esEntornApp">
+  <!-- Enllaç per saltar directament al contingut (navegació amb teclat) -->
+  <a class="skip-link" href="#contingut-principal">{{ 'NAV.SALTA_CONTINGUT' | translate }}</a>
+
   <!-- Avís de mode fora de línia accessible (WCAG 2.2 Status Messages) -->
   <div *ngIf="isOffline" class="offline-network-banner" role="status" aria-live="polite">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -15,26 +18,6 @@
 
   <!-- Capçalera superior que es mostra exclusivament després de fer scroll cap avall o en pàgines secundàries -->
   <header class="topbar" [class.visible-bar]="!isHomePage || isScrolled" [class.solid-header]="isScrolled || !isHomePage">
-    <!-- Botó per obrir/tancar el menú a l'esquerra -->
-    <div class="topbar-left">
-      <button
-        type="button"
-        class="btn-menu-toggle"
-        (click)="toggleMenu()"
-        [attr.aria-label]="'NAV.OBRE_MENU' | translate"
-        [title]="'NAV.MENU' | translate"
-      >
-        <span class="hamburger-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </span>
-        <span class="menu-label">{{ 'NAV.MENU' | translate }}</span>
-      </button>
-    </div>
-
     <!-- TÍTOL I ENLLAÇOS AL COSTAT A LA BARRA DE DALT -->
     <div class="topbar-center-group">
       <div class="brand-centered">
@@ -42,7 +25,8 @@
       </div>
 
       <!-- Enllaços ràpids visibles directament a la barra de dalt -->
-      <nav class="topbar-links-inline" [attr.aria-label]="'NAV.ENLLACS_RAPIDS' | translate">
+      <!-- Només a la web: a l'app aquests enllaços viuen al final de l'inici -->
+      <nav *ngIf="!esEntornApp" class="topbar-links-inline" [attr.aria-label]="'NAV.ENLLACS_RAPIDS' | translate">
         <a [routerLink]="getNavUrl('/tasques-ofertes')" routerLinkActive="active-top-link" class="top-nav-link" [title]="'NAV.TASQUES_OFERTES' | translate">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
@@ -73,7 +57,7 @@
     <!-- Espai dret d'equilibri visual amb botó d'idioma i vista prèvia desplegable de perfil -->
     <div class="topbar-right">
       <!-- Botó selector d'idioma (EN | VA | ES) -->
-      <div class="lang-switcher-btn" title="Canviar idioma / Cambiar idioma / Change language">
+      <div *ngIf="!esEntornApp" class="lang-switcher-btn" title="Canviar idioma / Cambiar idioma / Change language">
         <span class="lang-globe-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
@@ -109,409 +93,36 @@
         </button>
       </div>
 
-      <div class="profile-dropdown-container" *ngIf="showTopProfileBtn">
-        <button
-        type="button"
-        class="quick-profile-btn"
-        (click)="togglePerfilDropdown($event)"
-        [attr.aria-expanded]="perfilDropdownObert"
-        [title]="'PROFILE.TITOL_VISTA_PREVIA' | translate"
-      >
-        <span class="profile-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-        </span>
-        <span class="profile-label">{{ authService.isLoggedIn() ? (authService.getCurrentUser()?.nom || ('COMMON.PERFIL' | translate)) : ('COMMON.PERFIL' | translate) }}</span>
-        <span class="profile-chevron" [class.rotated]="perfilDropdownObert" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </span>
+      <!-- A l'app, els avisos són una campana amb comptador a la capçalera -->
+      <a *ngIf="barraAmbSessio" [routerLink]="getNavUrl('/avisos')" class="btn-topbar-avisos"
+         [class.active]="isAvisosActive()"
+         [title]="'AVISOS.NOTIFICACIONS' | translate"
+         [attr.aria-label]="avisosPendents > 0 ? ('AVISOS.PENDENTS_TOOLTIP' | translate:{ count: avisosPendents }) : ('AVISOS.NOTIFICACIONS' | translate)">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="topbar-avisos-badge" *ngIf="avisosPendents > 0">{{ avisosPendents > 9 ? '9+' : avisosPendents }}</span>
+      </a>
+
+      <!-- A la web, l'única acció de la capçalera és instal·lar l'app (no hi ha perfil ni sessió a la web) -->
+      <button *ngIf="!esEntornApp" type="button" class="btn-topbar-install" (click)="instalarApp()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 21h14"></path>
+        </svg>
+        <span>{{ 'LANDING.CTA_INSTALL' | translate }}</span>
       </button>
-
-      <!-- MENÚ DESPLEGABLE ANCORAT SOTA EL BOTÓ DE PERFIL (NO AL MIG DE LA PANTALLA) -->
-      <div class="profile-dropdown-menu" *ngIf="perfilDropdownObert" (click)="$event.stopPropagation()">
-        <!-- Estat d'usuari connectat -->
-        <ng-container *ngIf="authService.isLoggedIn()">
-          <a
-            [routerLink]="getNavUrl('/perfil')"
-            class="dropdown-user-header"
-            (click)="tancarPerfilDropdown()"
-            [title]="'COMMON.PERFIL' | translate"
-            style="text-decoration: none; color: inherit;"
-          >
-            <div class="dropdown-avatar" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </div>
-            <div class="dropdown-user-info">
-              <span class="dropdown-user-name">{{ authService.getCurrentUser()?.nom }}</span>
-              <span class="dropdown-user-email">{{ authService.getCurrentUser()?.email }}</span>
-              <span class="dropdown-role-badge" [ngClass]="authService.getCurrentUser()?.rol">
-                {{ authService.getCurrentUser()?.rol | uppercase }}
-              </span>
-            </div>
-          </a>
-
-          <!-- Accions de la vista prèvia: Editar perfil i Tancar sessió -->
-          <div class="dropdown-actions">
-            <a [routerLink]="getNavUrl('/perfil')" class="dropdown-action-btn edit-profile-btn" (click)="tancarPerfilDropdown()">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                </svg>
-              </span>
-              <span>{{ 'PROFILE.EDITAR_PERFIL' | translate }}</span>
-            </a>
-
-            <button type="button" class="dropdown-action-btn logout-btn" (click)="logout(); tancarPerfilDropdown()">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                  <polyline points="16 17 21 12 16 7"></polyline>
-                  <line x1="21" y1="12" x2="9" y2="12"></line>
-                </svg>
-              </span>
-              <span>{{ 'PROFILE.TANCAR_SESSIO' | translate }}</span>
-            </button>
-          </div>
-        </ng-container>
-
-        <!-- Estat de visitant no connectat -->
-        <ng-container *ngIf="!authService.isLoggedIn()">
-          <div class="dropdown-guest-header">
-            <span class="guest-title">{{ 'PROFILE.ACCES_AVISA' | translate }}</span>
-            <p class="guest-desc">{{ 'PROFILE.DESC_GUEST' | translate }}</p>
-          </div>
-
-          <div class="dropdown-actions">
-            <a [routerLink]="getNavUrl('/login')" class="dropdown-action-btn primary-action-btn" (click)="tancarPerfilDropdown()">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-                  <polyline points="10 17 15 12 10 7"></polyline>
-                  <line x1="15" y1="12" x2="3" y2="12"></line>
-                </svg>
-              </span>
-              <span>{{ 'NAV.INICIAR_SESSIO' | translate }}</span>
-            </a>
-
-            <a [routerLink]="getNavUrl('/registre')" class="dropdown-action-btn secondary-action-btn" (click)="tancarPerfilDropdown()">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="8.5" cy="7" r="4"></circle>
-                  <line x1="20" y1="8" x2="20" y2="14"></line>
-                  <line x1="23" y1="11" x2="17" y2="11"></line>
-                </svg>
-              </span>
-              <span>{{ 'NAV.CREAR_COMPTE_REGISTRE' | translate }}</span>
-            </a>
-          </div>
-        </ng-container>
-      </div>
     </div>
-  </div>
 </header>
 
-  <!-- MENÚ LATERAL A L'ESQUERRA -->
-  <aside class="sidebar-left" [class.open]="menuObert">
-    <div class="sidebar-header">
-      <!-- A la versió web: enllaç per accedir a la versió /app -->
-      <a
-        *ngIf="!isAppPage"
-        (click)="anarAVersioApp($event)"
-        class="sidebar-brand sidebar-brand-link"
-        title="Accedir a la versió App (/app)"
-        aria-label="Accedir a la versió App"
-        role="button"
-        tabindex="0"
-      >
-        <span class="brand-badge">AV</span>
-        <span class="brand-text">AVISA</span>
-        <span class="brand-switch-badge">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-          </svg>
-          /app
-        </span>
-      </a>
-
-      <!-- A la versió /app: enllaç per accedir a la versió web -->
-      <a
-        *ngIf="isAppPage"
-        (click)="anarAVersioWeb($event)"
-        class="sidebar-brand sidebar-brand-link"
-        title="Accedir a la versió Web"
-        aria-label="Accedir a la versió Web"
-        role="button"
-        tabindex="0"
-      >
-        <span class="brand-badge brand-badge-web">AV</span>
-        <span class="brand-text">AVISA</span>
-        <span class="brand-switch-badge">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          Web
-        </span>
-      </a>
-      <button type="button" class="btn-close-sidebar" (click)="tancarMenu()" [title]="'NAV.OCULTAR_MENU' | translate" [attr.aria-label]="'NAV.OCULTAR_MENU' | translate">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Fitxa d'usuari (si està connectat) amb accés directe a perfil i avisos -->
-    <div class="sidebar-user" *ngIf="authService.isLoggedIn()">
-      <a [routerLink]="getNavUrl('/perfil')" (click)="tancarMenu()" class="user-avatar-circle" [title]="'COMMON.PERFIL' | translate" style="text-decoration: none; color: inherit;">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-      </a>
-      <div class="user-meta">
-        <div class="user-name-row">
-          <a [routerLink]="getNavUrl('/perfil')" (click)="tancarMenu()" class="user-name" [title]="'COMMON.PERFIL' | translate" style="text-decoration: none; color: inherit;">
-            {{ authService.getCurrentUser()?.nom }}
-          </a>
-          <!-- Accés directe a avisos al costat del nom -->
-          <a [routerLink]="getNavUrl('/avisos')" class="user-avisos-btn" (click)="tancarMenu()" [title]="'AVISOS.NOTIFICACIONS' | translate" [attr.aria-label]="'AVISOS.NOTIFICACIONS' | translate">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-            <span class="avisos-pill-count" *ngIf="avisosPendents > 0">{{ avisosPendents }}</span>
-          </a>
-          <!-- Botó ràpid de tancar sessió -->
-          <button type="button" class="user-logout-quick-btn" (click)="logout(); tancarMenu()" [title]="'PROFILE.TANCAR_SESSIO' | translate" [attr.aria-label]="'PROFILE.TANCAR_SESSIO' | translate">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-              <polyline points="16 17 21 12 16 7"></polyline>
-              <line x1="21" y1="12" x2="9" y2="12"></line>
-            </svg>
-          </button>
-        </div>
-        <span class="user-role-tag" [ngClass]="authService.getCurrentUser()?.rol">
-          {{ authService.getCurrentUser()?.rol | uppercase }}
-        </span>
-      </div>
-    </div>
-
-    <!-- Llistat de seccions de la web -->
-    <nav class="sidebar-nav">
-      <div class="nav-group-title">{{ 'NAV.NAVEGACIO' | translate }}</div>
-
-      <a [routerLink]="getNavUrl('/inici')" routerLinkActive="active-nav-item" [routerLinkActiveOptions]="{exact: true}" (click)="tancarMenu()">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-        </span>
-        <span>{{ 'NAV.INICI' | translate }}</span>
-      </a>
-
-      <a [routerLink]="getNavUrl('/tasques-ofertes')" routerLinkActive="active-nav-item" (click)="tancarMenu()">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-          </svg>
-        </span>
-        <span>{{ 'NAV.TASQUES_OFERTES' | translate }}</span>
-      </a>
-
-      <a [routerLink]="getNavUrl('/sobre-nosaltres')" routerLinkActive="active-nav-item" (click)="tancarMenu()">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-        </span>
-        <span>{{ 'NAV.COMUNITAT_PROFESSIONALS' | translate }}</span>
-      </a>
-
-      <a [routerLink]="getNavUrl('/blog')" routerLinkActive="active-nav-item" (click)="tancarMenu()">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-        </span>
-        <span>{{ 'NAV.BLOG_GUIES' | translate }}</span>
-      </a>
-
-      <!-- Secció El Meu Compte (si l'usuari està connectat) -->
-      <ng-container *ngIf="authService.isLoggedIn()">
-        <div class="nav-group-title">{{ 'NAV.EL_MEU_COMPTE' | translate }}</div>
-
-        <a [routerLink]="getNavUrl('/perfil')" routerLinkActive="active-nav-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </span>
-          <span>{{ 'COMMON.PERFIL' | translate }}</span>
-        </a>
-
-        <a [routerLink]="getNavUrl('/avisos')" routerLinkActive="active-nav-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true" style="position: relative;">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
-          </span>
-          <span style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-            <span>{{ 'COMMON.AVISOS' | translate }}</span>
-            <span class="badge-mini-count" *ngIf="avisosPendents > 0">{{ avisosPendents }}</span>
-          </span>
-        </a>
-      </ng-container>
-
-      <!-- Secció per a clients i professionals -->
-      <ng-container *ngIf="authService.isLoggedIn() && isClient()">
-        <div class="nav-group-title">{{ 'NAV.GESTIO_FEINA' | translate }}</div>
-        <a [routerLink]="getNavUrl('/client/les-meves-tasques')" routerLinkActive="active-nav-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-              <rect x="8" y="2" width="8" height="4" rx="1" ry="2"></rect>
-              <line x1="9" y1="12" x2="15" y2="12"></line>
-              <line x1="9" y1="16" x2="15" y2="16"></line>
-            </svg>
-          </span>
-          <span>{{ 'NAV.LES_MEVES_TASQUES' | translate }}</span>
-        </a>
-        <a [routerLink]="getNavUrl('/tasques-ofertes')" [queryParams]="{ tipus: 'incidencies', accio: 'crear-incidencia' }" class="nav-cta-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="16"></line>
-              <line x1="8" y1="12" x2="16" y2="12"></line>
-            </svg>
-          </span>
-          <span>{{ 'NAV.CREAR_INCIDENCIA_MERCAT' | translate }}</span>
-        </a>
-      </ng-container>
-
-      <!-- Secció per a professionals -->
-      <ng-container *ngIf="authService.isLoggedIn() && isProfessional()">
-        <div class="nav-group-title">{{ 'NAV.SERVEIS_PROFESSIONALS' | translate }}</div>
-        <a [routerLink]="getNavUrl('/professional/les-meves-ofertes')" routerLinkActive="active-nav-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-            </svg>
-          </span>
-          <span>{{ 'NAV.ELS_MEUS_PRESSUPOSTOS' | translate }}</span>
-        </a>
-        <a [routerLink]="getNavUrl('/tasques-ofertes')" [queryParams]="{ tipus: 'ofertes', accio: 'crear-oferta' }" class="nav-cta-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-          </span>
-          <span>{{ 'NAV.PUBLICAR_OFERTA_MERCAT' | translate }}</span>
-        </a>
-      </ng-container>
-
-      <!-- Secció Administració -->
-      <ng-container *ngIf="authService.isLoggedIn() && isAdmin()">
-        <div class="nav-group-title">{{ 'NAV.ADMINISTRACIO' | translate }}</div>
-        <a [routerLink]="getNavUrl('/admin/panell')" routerLinkActive="active-nav-item" class="admin-nav-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-          </span>
-          <span>{{ 'NAV.PANELL_CONTROL_GLOBAL' | translate }}</span>
-        </a>
-      </ng-container>
-
-      <!-- Accés per a visitants sense sessió iniciada -->
-      <ng-container *ngIf="!authService.isLoggedIn()">
-        <div class="nav-group-title">{{ 'NAV.ACCES' | translate }}</div>
-        <a [routerLink]="getNavUrl('/login')" routerLinkActive="active-nav-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-              <polyline points="10 17 15 12 10 7"></polyline>
-              <line x1="15" y1="12" x2="3" y2="12"></line>
-            </svg>
-          </span>
-          <span>{{ 'NAV.INICIAR_SESSIO' | translate }}</span>
-        </a>
-        <a [routerLink]="getNavUrl('/registre')" routerLinkActive="active-nav-item" class="nav-cta-item" (click)="tancarMenu()">
-          <span class="nav-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="8.5" cy="7" r="4"></circle>
-              <line x1="20" y1="8" x2="20" y2="14"></line>
-              <line x1="23" y1="11" x2="17" y2="11"></line>
-            </svg>
-          </span>
-          <span>{{ 'NAV.CREAR_COMPTE_REGISTRE' | translate }}</span>
-        </a>
-      </ng-container>
-
-      <!-- Botó de tancar sessió al menú lateral (si està connectat) -->
-      <button
-        *ngIf="authService.isLoggedIn()"
-        type="button"
-        class="btn-sidebar-logout"
-        (click)="logout(); tancarMenu()"
-        [title]="'PROFILE.TANCAR_SESSIO' | translate"
-      >
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-            <polyline points="16 17 21 12 16 7"></polyline>
-            <line x1="21" y1="12" x2="9" y2="12"></line>
-          </svg>
-        </span>
-        <span>{{ 'PROFILE.TANCAR_SESSIO' | translate }}</span>
-      </button>
-
-      <!-- Botó explícit per ocultar el menú lateral -->
-      <button type="button" class="btn-hide-menu" (click)="tancarMenu()" [title]="'NAV.OCULTAR_MENU_LATERAL' | translate" [attr.aria-label]="'NAV.OCULTAR_MENU_LATERAL' | translate">
-        <span class="nav-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="11 17 6 12 11 7"></polyline>
-            <polyline points="18 17 13 12 18 7"></polyline>
-          </svg>
-        </span>
-        <span>{{ 'NAV.OCULTAR_MENU' | translate }}</span>
-      </button>
-    </nav>
-  </aside>
-
-  <!-- Fons fosc semitransparent quan el menú està obert en pantalles mitjanes/petites -->
-  <div class="sidebar-backdrop" *ngIf="menuObert" (click)="tancarMenu()"></div>
-
   <!-- Contingut de la pàgina -->
-  <main class="content">
+  <main class="content" id="contingut-principal" tabindex="-1">
     <router-outlet />
   </main>
 
   <!-- Botó / Icona flotant d'avisos baix a la dreta si l'usuari en té algun pendent (només a la versió web sense barra inferior per evitar solapaments) -->
   <aside
-    *ngIf="authService.isLoggedIn() && avisosPendents > 0 && !isAvisosPage && !showBottomNav"
+    *ngIf="authService.isLoggedIn() && avisosPendents > 0 && !isAvisosPage && !mostrarBarraInferior"
     class="floating-avisos-wrapper"
     aria-label="Avisos pendents"
   >
@@ -588,8 +199,10 @@
   <!-- GUIA D'INSTAL·LACIÓ PWA ('AÑADIR A PANTALLA DE INICIO' / NATIVE PROMPT / IOS SAFARI) -->
   <app-pwa-install-prompt></app-pwa-install-prompt>
 
-  <!-- BARRA DE NAVEGACIÓ INFERIOR PER A L'ENTORN DE L'APLICACIÓ (/app - INICI / TASQUES / AVISOS / PERFIL) -->
-  <nav class="app-bottom-nav" *ngIf="showBottomNav" aria-label="Menú principal de l'aplicació">
+  <!-- BARRA DE NAVEGACIÓ INFERIOR: és l'única navegació de l'app (no hi ha menú lateral).
+       Amb sessió: Inici · Mercat · ＋ (acció principal del rol) · Feina · Perfil.
+       Sense sessió o a la web: Inici · Mercat · Blog · Entrar. -->
+  <nav class="app-bottom-nav" [class.amb-publicar]="barraAmbSessio && rutaPublicar" *ngIf="mostrarBarraInferior" [attr.aria-label]="'NAV.MENU' | translate">
     <a
       [routerLink]="getNavUrl('/inici')"
       class="bottom-nav-item"
@@ -618,39 +231,97 @@
           <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
         </svg>
       </span>
-      <span class="bottom-nav-label">{{ 'NAV.TASQUES' | translate }}</span>
+      <span class="bottom-nav-label">{{ 'NAV.MERCAT' | translate }}</span>
     </a>
 
-    <a
-      [routerLink]="getNavUrl('/avisos')"
-      class="bottom-nav-item"
-      [class.active-bottom-tab]="isAvisosActive()"
-      [attr.aria-current]="isAvisosActive() ? 'page' : null"
-    >
-      <span class="bottom-nav-icon" aria-hidden="true" style="position: relative;">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-        </svg>
-        <span class="bottom-nav-badge" *ngIf="avisosPendents > 0">{{ avisosPendents }}</span>
-      </span>
-      <span class="bottom-nav-label">{{ 'COMMON.AVISOS' | translate }}</span>
-    </a>
+    <ng-container *ngIf="barraAmbSessio; else bottomNavVisitant">
+      <!-- Acció principal: publicar una tasca (client) o una oferta (professional) -->
+      <a
+        *ngIf="rutaPublicar as ruta"
+        [routerLink]="ruta"
+        class="bottom-nav-item bottom-nav-publicar"
+        [class.active-bottom-tab]="isPublicarActive()"
+        [attr.aria-current]="isPublicarActive() ? 'page' : null"
+        [attr.aria-label]="(isClient() ? 'NAV.PUBLICAR_TASCA' : 'NAV.PUBLICAR_OFERTA') | translate"
+        [title]="(isClient() ? 'NAV.PUBLICAR_TASCA' : 'NAV.PUBLICAR_OFERTA') | translate"
+      >
+        <span class="bottom-nav-icon publicar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">{{ 'NAV.PUBLICAR' | translate }}</span>
+      </a>
 
-    <a
-      [routerLink]="getNavUrl('/perfil')"
-      class="bottom-nav-item"
-      [class.active-bottom-tab]="isPerfilActive()"
-      [attr.aria-current]="isPerfilActive() ? 'page' : null"
-    >
+      <a
+        [routerLink]="rutaFeina"
+        class="bottom-nav-item"
+        [class.active-bottom-tab]="isFeinaActive()"
+        [attr.aria-current]="isFeinaActive() ? 'page' : null"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">
+          <svg *ngIf="!isAdmin()" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+          <path d="m9 14 2 2 4-4"></path>
+          </svg>
+          <svg *ngIf="isAdmin()" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </span>
+        <span class="bottom-nav-label">{{ (isAdmin() ? 'NAV.ADMIN' : 'NAV.FEINA') | translate }}</span>
+      </a>
+
+      <a
+        [routerLink]="getNavUrl('/perfil')"
+        class="bottom-nav-item"
+        [class.active-bottom-tab]="isPerfilActive()"
+        [attr.aria-current]="isPerfilActive() ? 'page' : null"
+      >
       <span class="bottom-nav-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
       </span>
-      <span class="bottom-nav-label">{{ 'COMMON.PERFIL' | translate }}</span>
-    </a>
+        <span class="bottom-nav-label">{{ 'COMMON.PERFIL' | translate }}</span>
+      </a>
+    </ng-container>
+
+    <ng-template #bottomNavVisitant>
+      <a
+        *ngIf="!esEntornApp"
+        [routerLink]="getNavUrl('/blog')"
+        class="bottom-nav-item"
+        routerLinkActive="active-bottom-tab"
+        ariaCurrentWhenActive="page"
+      >
+      <span class="bottom-nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+      </span>
+        <span class="bottom-nav-label">{{ 'NAV.BLOG' | translate }}</span>
+      </a>
+
+      <a
+        [routerLink]="getNavUrl('/login')"
+        class="bottom-nav-item"
+        routerLinkActive="active-bottom-tab"
+        ariaCurrentWhenActive="page"
+      >
+      <span class="bottom-nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+          <polyline points="10 17 15 12 10 7"></polyline>
+          <line x1="15" y1="12" x2="3" y2="12"></line>
+        </svg>
+      </span>
+        <span class="bottom-nav-label">{{ 'NAV.ENTRAR' | translate }}</span>
+      </a>
+    </ng-template>
   </nav>
 </div>
 

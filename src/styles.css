@@ -185,8 +185,9 @@ a {
   transition: all 0.2s ease;
 }
 
+/* Sense resplendor al passar per sobre: emborronava el text dels enllaços i targetes */
 a:hover {
-  text-shadow: 0 0 10px rgba(255, 23, 68, 0.5);
+  color: var(--neon-hover, #d5002e);
 }
 
 /* Botons globals amb estil d'impacte */
@@ -197,6 +198,24 @@ button, .btn {
   border-radius: var(--radius-sm, 8px);
   cursor: pointer;
   transition: all var(--transition-fast, 0.16s ease);
+}
+
+/* Resposta tàctil comuna: el botó "s'enfonsa" lleugerament en prémer-lo */
+button:active:not(:disabled), .btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Estat desactivat coherent a tota l'app */
+button:disabled, .btn:disabled, .btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+button:focus-visible, .btn:focus-visible, a:focus-visible {
+  outline: 2px solid var(--neon, #ff1744);
+  outline-offset: 3px;
 }
 
 /* Inputs i formularis en estil clar i net */
@@ -216,9 +235,16 @@ input, select, textarea {
   box-sizing: border-box;
 }
 
+/* La llista d'un <select> té fons propi: sense això, al tema fosc les opcions
+   eren text blanc sobre la llista blanca del navegador */
+option, optgroup {
+  background-color: var(--bg-card, #ffffff);
+  color: var(--color-text, #09090c);
+}
+
 input:focus, select:focus, textarea:focus {
   border-color: var(--neon, #ff1744);
-  box-shadow: 0 0 0 3px rgba(255, 23, 68, 0.16), var(--neon-glow);
+  box-shadow: 0 0 0 3px rgba(255, 23, 68, 0.14);
 }
 
 /* Scrollbars modernes */

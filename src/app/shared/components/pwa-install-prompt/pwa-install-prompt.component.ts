@@ -41,9 +41,8 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
 
         <!-- Capçalera amb icona de la marca AVISA -->
         <div class="pwa-header">
-          <div class="pwa-app-icon" aria-hidden="true">
-            <span class="brand-letters">AV</span>
-          </div>
+          <!-- Logotip oficial (el mateix arc de la icona de l'app instal·lada) -->
+          <img class="pwa-app-icon" src="logo.svg" alt="" width="48" height="48" aria-hidden="true" />
           <div class="pwa-meta">
             <h3 id="pwa-title" class="pwa-title">{{ 'PWA.INSTALL_PROMPT_TITLE' | translate }}</h3>
             <span class="pwa-badge">App Oficial</span>

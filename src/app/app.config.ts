@@ -1,5 +1,5 @@
 import { ApplicationConfig, isDevMode } from '@angular/core';
-import { provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
+import { provideRouter, withPreloading, PreloadAllModules, withInMemoryScrolling } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { appRoutes } from './app.routes';
 import { apiInterceptor } from './core/interceptors/api.interceptor';
@@ -13,7 +13,12 @@ import { provideServiceWorker } from '@angular/service-worker';
  */
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(appRoutes, withPreloading(PreloadAllModules)),
+    provideRouter(
+      appRoutes,
+      withPreloading(PreloadAllModules),
+      // Cada pàgina nova comença a dalt de tot; enrere/endavant recupera la posició i els #ancoratges funcionen
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })
+    ),
     provideHttpClient(withInterceptors([apiInterceptor])),
     provideServiceWorker('ngsw-worker.js', {
       enabled: !isDevMode(),

@@ -5,6 +5,7 @@ import { clientGuard } from './core/guards/client.guard';
 import { professionalGuard } from './core/guards/professional.guard';
 import { pwaFlowGuard } from './core/guards/pwa-flow.guard';
 import { webToAppGuard } from './core/guards/web-to-app.guard';
+import { appOnlyGuard } from './core/guards/app-only.guard';
 
 /**
  * Configuració global de rutes de la plataforma AVISA amb Lazy Loading (Code Splitting).
@@ -12,7 +13,10 @@ import { webToAppGuard } from './core/guards/web-to-app.guard';
  * la mida del bundle inicial i accelerant notablement el temps de càrrega (FCP i TTI).
  */
 export const appRoutes: Routes = [
-  { path: '', pathMatch: 'full', canActivate: [pwaFlowGuard], redirectTo: 'inici' },
+  // El guard sempre retorna una redirecció (/inici, /app o /login). Angular no permet
+  // combinar redirectTo amb canActivate (NG04014 deixa l'app en blanc en mode dev),
+  // per això la ruta és buida i és el guard qui decideix on anar.
+  { path: '', pathMatch: 'full', canActivate: [pwaFlowGuard], children: [] },
   {
     path: 'inici',
     canActivate: [webToAppGuard],
@@ -27,12 +31,15 @@ export const appRoutes: Routes = [
     canActivate: [webToAppGuard],
     loadComponent: () => import('./pages/tasques-ofertes/tasques-ofertes.component').then(m => m.TasquesOfertesComponent)
   },
+  // Rutes d'acció: a la web no es poden fer accions, appOnlyGuard porta a /app/<mateixa ruta>
   {
     path: 'login',
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/auth/login/login.component').then(m => m.LoginComponent)
   },
   {
     path: 'registre',
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/auth/registre/registre.component').then(m => m.RegistreComponent)
   },
   {
@@ -41,7 +48,7 @@ export const appRoutes: Routes = [
   },
   {
     path: 'perfil',
-    canActivate: [webToAppGuard, authGuard],
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/perfil/perfil.component').then(m => m.PerfilComponent)
   },
   {
@@ -51,39 +58,39 @@ export const appRoutes: Routes = [
   },
   {
     path: 'avisos',
-    canActivate: [webToAppGuard, authGuard],
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/avisos/avisos.component').then(m => m.AvisosComponent)
   },
   {
     path: 'client/les-meves-tasques',
-    canActivate: [webToAppGuard, clientGuard],
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/client/les-meves-tasques/les-meves-tasques.component').then(m => m.LesMevesTasquesComponent)
   },
   {
     path: 'client/crear-tasca',
-    canActivate: [webToAppGuard, clientGuard],
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/client/crear-tasca/crear-tasca.component').then(m => m.CrearTascaComponent)
   },
   { path: 'client/crear-incidencia', redirectTo: 'client/crear-tasca' },
   {
     path: 'professional/les-meves-ofertes',
-    canActivate: [webToAppGuard, professionalGuard],
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/professional/les-meves-ofertes/les-meves-ofertes.component').then(m => m.LesMevesOfertesComponent)
   },
   {
     path: 'professional/crear-oferta',
-    canActivate: [webToAppGuard, professionalGuard],
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/professional/crear-oferta/crear-oferta.component').then(m => m.CrearOfertaComponent)
   },
   { path: 'professional/publicar-oferta', redirectTo: 'professional/crear-oferta' },
   {
     path: 'tasca-detall/:id',
-    canActivate: [webToAppGuard, authGuard],
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/client/tasca-detall/tasca-detall.component').then(m => m.TascaDetallComponent)
   },
   {
     path: 'admin/panell',
-    canActivate: [webToAppGuard, adminGuard],
+    canActivate: [appOnlyGuard],
     loadComponent: () => import('./pages/admin/panell/admin-panell.component').then(m => m.AdminPanellComponent)
   },
   {
