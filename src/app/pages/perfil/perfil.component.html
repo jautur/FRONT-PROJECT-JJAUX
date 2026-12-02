@@ -710,4 +710,15 @@
       <p class="subtitle">{{ 'PERFIL.NO_REVIEWS_DESC' | translate }}</p>
     </section>
   </section>
+  <!-- Sense menú lateral, el tancament de sessió viu al final del perfil propi -->
+  <div class="perfil-sessio" *ngIf="isOwnProfile">
+    <button type="button" class="btn-tancar-sessio" (click)="tancarSessio()">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+      <span>{{ 'PROFILE.TANCAR_SESSIO' | translate }}</span>
+    </button>
+  </div>
 </section>

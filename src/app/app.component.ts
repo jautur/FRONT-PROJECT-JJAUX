@@ -42,15 +42,6 @@ export class AppComponent implements OnInit, OnDestroy {
   /** Indica si la pàgina ha fet scroll avall */
   isScrolled = false;
 
-  /** Estat del menú lateral esquerre */
-  menuObert = false;
-
-  /** Registra si l'usuari ha ocultat voluntàriament el menú */
-  menuOcultatPerUsuari = false;
-
-  /** Estat anterior de scroll per obrir el menú només a la transició inicial */
-  private wasScrolled = false;
-
   /** Indica si estem a la pàgina principal d'inici */
   isHomePage = true;
 
@@ -65,13 +56,6 @@ export class AppComponent implements OnInit, OnDestroy {
     if (shouldBeScrolled !== this.isScrolled) {
       this.ngZone.run(() => {
         this.isScrolled = shouldBeScrolled;
-        if (shouldBeScrolled) {
-          this.wasScrolled = true;
-        } else {
-          this.menuObert = false;
-          this.menuOcultatPerUsuari = false;
-          this.wasScrolled = false;
-        }
       });
     }
   };
@@ -140,10 +124,7 @@ export class AppComponent implements OnInit, OnDestroy {
         if (!this.isHomePage) {
           // A les pàgines secundàries la barra superior està disponible directament
           this.isScrolled = true;
-          this.wasScrolled = true;
-          this.menuObert = false;
         } else {
-          this.menuOcultatPerUsuari = false;
           this.checkScroll();
         }
       }
@@ -210,22 +191,10 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  /**
-   * Determina si la pantalla actual correspon a un dispositiu mòbil o tauleta.
-   */
-  isMobile(): boolean {
-    return typeof window !== 'undefined' && window.innerWidth < 1100;
-  }
-
-  /**
-   * Gestiona el canvi de mida de finestra per evitar que el menú quedi desplegat en mòbil.
-   */
+  /** Recalcula si la pantalla és de mòbil (barra inferior també a la web) */
   @HostListener('window:resize', [])
   onWindowResize(): void {
     this.isNarrow = window.innerWidth <= 768;
-    if (this.isMobile() && !this.menuOcultatPerUsuari && this.isHomePage) {
-      this.menuObert = false;
-    }
   }
 
   /**
@@ -240,31 +209,7 @@ export class AppComponent implements OnInit, OnDestroy {
     }
 
     const scrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-    if (scrollY > 70) {
-      this.isScrolled = true;
-      this.wasScrolled = true;
-    } else {
-      this.isScrolled = false;
-      this.menuObert = false;
-      this.menuOcultatPerUsuari = false;
-      this.wasScrolled = false;
-    }
-  }
-
-  /**
-   * Obre o tanca manualment el menú lateral esquerre.
-   */
-  toggleMenu(): void {
-    this.menuObert = !this.menuObert;
-    this.menuOcultatPerUsuari = !this.menuObert;
-  }
-
-  /**
-   * Tanca / oculta el menú lateral esquerre.
-   */
-  tancarMenu(): void {
-    this.menuObert = false;
-    this.menuOcultatPerUsuari = true;
+    this.isScrolled = scrollY > 70;
   }
 
   /**
@@ -275,16 +220,6 @@ export class AppComponent implements OnInit, OnDestroy {
       event.stopPropagation();
     }
     this.translationService.setLanguage(lang);
-  }
-
-  /**
-   * La tecla Escape tanca el menú lateral.
-   */
-  @HostListener('document:keydown.escape', [])
-  onEscapePress(): void {
-    if (this.menuObert) {
-      this.tancarMenu();
-    }
   }
 
   isClient(): boolean {
@@ -342,19 +277,37 @@ export class AppComponent implements OnInit, OnDestroy {
     return targetPath.startsWith('/') ? `/app${targetPath}` : `/app/${targetPath}`;
   }
 
-  /**
-   * Determina si la pestanya 'TASQUES' està activa (/tasques-ofertes o gestió de tasques).
-   */
+  /** Pestanya «Mercat»: tauler públic de tasques i ofertes i el detall d'una tasca */
   isTasquesActive(): boolean {
     const url = this.router.url || '';
-    return url.startsWith('/app/tasques-ofertes') ||
-           url.startsWith('/tasques-ofertes') ||
-           url.startsWith('/app/client/les-meves-tasques') ||
-           url.startsWith('/client/les-meves-tasques') ||
-           url.startsWith('/app/professional/les-meves-ofertes') ||
-           url.startsWith('/professional/les-meves-ofertes') ||
-           url.startsWith('/app/tasca-detall') ||
-           url.startsWith('/tasca-detall');
+    return /^(\/app)?\/(tasques-ofertes|tasca-detall)/.test(url);
+  }
+
+  /** Amb sessió, la barra inferior és la navegació completa de l'app (substitueix el menú lateral) */
+  get barraAmbSessio(): boolean {
+    return this.esEntornApp && this.authService.isLoggedIn();
+  }
+
+  /** Botó central «＋»: l'acció principal de cada rol */
+  get rutaPublicar(): string | null {
+    if (this.isClient()) return this.getNavUrl('/client/crear-tasca');
+    if (this.isProfessional()) return this.getNavUrl('/professional/crear-oferta');
+    return null;
+  }
+
+  /** Pestanya «Feina»: la gestió pròpia de cada rol */
+  get rutaFeina(): string {
+    if (this.isAdmin()) return this.getNavUrl('/admin/panell');
+    if (this.isProfessional()) return this.getNavUrl('/professional/les-meves-ofertes');
+    return this.getNavUrl('/client/les-meves-tasques');
+  }
+
+  isPublicarActive(): boolean {
+    return /\/(client\/crear-tasca|professional\/crear-oferta)/.test(this.router.url || '');
+  }
+
+  isFeinaActive(): boolean {
+    return /\/(client\/les-meves-tasques|professional\/les-meves-ofertes|admin\/panell)/.test(this.router.url || '');
   }
 
   /**
