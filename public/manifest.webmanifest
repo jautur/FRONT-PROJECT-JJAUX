@@ -6,8 +6,9 @@
   "background_color": "#f7f3ed",
   "display": "standalone",
   "orientation": "portrait",
-  "scope": "/",
-  "start_url": "/app",
+  "id": "./app",
+  "scope": "./",
+  "start_url": "./app",
   "icons": [
     {
       "src": "icons/icon-48x48.png",
