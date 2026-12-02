@@ -99,113 +99,29 @@ export class MainComponent implements OnInit, OnDestroy {
     return false;
   }
 
-  /** Llista de professionals oficialment verificats a la plataforma */
-  get verifiedProfessionals(): Usuari[] {
-    const pros = this.allUsuaris.filter(u => u.rol === 'PROFESSIONAL' && u.verificat);
-    if (pros.length > 0) return pros;
-    return this.allUsuaris.filter(u => u.rol === 'PROFESSIONAL');
+  /**
+   * Professionals recomanats a la portada. Criteri:
+   *  1. Només verificats i amb el perfil omplert (sense descripció no inspiren confiança).
+   *  2. Ordenats per valoració real (mitjana i després nombre d'opinions); sense opinions, al final.
+   *  3. Com a màxim 6: una selecció, no un llistat.
+   */
+  get prosRecomanats(): Usuari[] {
+    const amb = this.allUsuaris.filter(u => u.rol === 'PROFESSIONAL' && u.verificat && (u.bio || '').trim().length > 20);
+    const valor = (u: Usuari) => {
+      const r = this.getRatingInfo(u);
+      return r ? [parseFloat(r.mitjana), r.total] : [0, 0];
+    };
+    return [...amb]
+      .sort((x, y) => {
+        const [mx, tx] = valor(x), [my, ty] = valor(y);
+        return my - mx || ty - tx || (y.logoUrl || y.fotoUrl ? 1 : 0) - (x.logoUrl || x.fotoUrl ? 1 : 0) || x.nom.localeCompare(y.nom);
+      })
+      .slice(0, 6);
   }
 
-  /** Index del professional actiu mostrat en gran al carrusel Twitch */
-  currentProIndex = 0;
-  proCarouselInterval?: any;
-  private proTransitionTimeout?: ReturnType<typeof setTimeout>;
-  isProCarouselPaused = false;
-  isProCarouselTransitioning = false;
-
-  /** Retorna el professional actiu mostrat en gran al centre */
-  get currentPro(): Usuari | null {
-    const list = this.verifiedProfessionals;
-    if (list.length === 0) return null;
-    return list[((this.currentProIndex % list.length) + list.length) % list.length];
-  }
-
-  /** Retorna el professional anterior per a la previsualització lateral esquerra */
-  get prevPro(): Usuari | null {
-    const list = this.verifiedProfessionals;
-    if (list.length <= 1) return null;
-    const prevIdx = (this.currentProIndex - 1 + list.length) % list.length;
-    return list[prevIdx];
-  }
-
-  /** Retorna el professional següent per a la previsualització lateral dreta */
-  get nextPro(): Usuari | null {
-    const list = this.verifiedProfessionals;
-    if (list.length <= 1) return null;
-    const nextIdx = (this.currentProIndex + 1) % list.length;
-    return list[nextIdx];
-  }
-
-  /** Avança al següent professional (rotació Twitch) */
-  goToNextPro(): void {
-    const list = this.verifiedProfessionals;
-    if (list.length <= 1) return;
-    this.seleccionarProfessional((this.currentProIndex + 1) % list.length);
-    this.restartProCarouselTimer();
-  }
-
-  /** Retrocedeix al professional anterior (rotació Twitch) */
-  goToPrevPro(): void {
-    const list = this.verifiedProfessionals;
-    if (list.length <= 1) return;
-    this.seleccionarProfessional((this.currentProIndex - 1 + list.length) % list.length);
-    this.restartProCarouselTimer();
-  }
-
-  /** Salta directament a un professional determinat pels indicadors de posició */
-  goToProIndex(idx: number): void {
-    this.seleccionarProfessional(idx);
-    this.restartProCarouselTimer();
-  }
-
-  /** Actualitza la targeta destacada i reinicia l'animació visual del carrusel. */
-  private seleccionarProfessional(idx: number): void {
-    this.isProCarouselTransitioning = false;
-    if (this.proTransitionTimeout) clearTimeout(this.proTransitionTimeout);
-    this.currentProIndex = idx;
-    this.proTransitionTimeout = setTimeout(() => {
-      this.isProCarouselTransitioning = true;
-    });
-  }
-
-  /** Inicia el temporitzador de rotació automàtica cada 5 segons fora de la zona d'Angular */
-  startProCarouselTimer(): void {
-    this.stopProCarouselTimer();
-    this.ngZone.runOutsideAngular(() => {
-      this.proCarouselInterval = setInterval(() => {
-        if (typeof document !== 'undefined' && document.hidden) {
-          return;
-        }
-        if (!this.isProCarouselPaused && this.verifiedProfessionals.length > 1) {
-          this.ngZone.run(() => {
-            this.seleccionarProfessional((this.currentProIndex + 1) % this.verifiedProfessionals.length);
-          });
-        }
-      }, 5000);
-    });
-  }
-
-  /** Atura el temporitzador per evitar fugues de memòria */
-  stopProCarouselTimer(): void {
-    if (this.proCarouselInterval) {
-      clearInterval(this.proCarouselInterval);
-      this.proCarouselInterval = undefined;
-    }
-  }
-
-  /** Reinicia el compte enrere quan l'usuari interactua manualment */
-  restartProCarouselTimer(): void {
-    this.startProCarouselTimer();
-  }
-
-  /** Posa en pausa la rotació quan el cursor entra sobre el carrusel */
-  pauseProCarousel(): void {
-    this.isProCarouselPaused = true;
-  }
-
-  /** Reprèn la rotació automàtica quan el cursor surt de la secció */
-  resumeProCarousel(): void {
-    this.isProCarouselPaused = false;
+  /** Nom net per a la targeta: sense la forma jurídica (S.L., S.A.) */
+  getNomComercial(pro: Usuari): string {
+    return (pro.nom || '').replace(/\s*\b(S\.?L\.?U?|S\.?A\.?)\s*$/i, '').trim();
   }
 
   /** Obté el logotip o la foto de perfil, en la versió petita (128 px): els avatars de la portada són xicotets */
@@ -214,46 +130,23 @@ export class MainComponent implements OnInit, OnDestroy {
     return urlImatgePetita(pro.logoUrl || pro.fotoUrl);
   }
 
-  /** Imatge de fons del banner principal del professional destacat */
-  getProMainBackground(pro: any): string {
-    const bg: string | null = null;
-    if (bg) {
-      return `url('${bg}')`;
-    }
-    return 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)';
-  }
-
-  /** Imatge de fons amb degradat fosc per a les previsualitzacions laterals */
-  getProSideBackground(pro: any): string {
-    const bg: string | null = null;
-    if (bg) {
-      return `linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.88) 100%), url('${bg}')`;
-    }
-    return 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)';
-  }
-
-  /** Retorna el fons degradat + fotografia assignada per a la targeta del professional recomanat */
-  getProCardBackground(pro: any): string {
-    const bg: string | null = null;
-    if (!bg) return '';
-    return `linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.90) 100%), url('${bg}')`;
-  }
-
   /** Genera el logo representatiu de l'empresa / professional amb inicials i paleta corporativa */
   getCompanyLogo(pro: Usuari): { initial: string; bg: string; color: string } {
     const nom = (pro.nom || 'P').replace(/\(.*?\)/g, '').trim();
-    const parts = nom.split(/\s+/).filter(Boolean);
+    // Només paraules que comencen per lletra: «Cristalleria & Finestres» dona CF, no C&
+    const parts = nom.split(/\s+/).filter(w => /^\p{L}/u.test(w));
     const initial = parts.length >= 2
       ? (parts[0][0] + parts[1][0]).toUpperCase()
       : nom.substring(0, 2).toUpperCase();
 
+    // Tons plans i sobris, a conjunt amb la marca (blau nit, carmesí, verd, rovell, grafit, blau)
     const palettes = [
-      { bg: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)', color: '#ffffff' },
-      { bg: 'linear-gradient(135deg, #065f46 0%, #10b981 100%)', color: '#ffffff' },
-      { bg: 'linear-gradient(135deg, #7c2d12 0%, #ea580c 100%)', color: '#ffffff' },
-      { bg: 'linear-gradient(135deg, #4c1d95 0%, #8b5cf6 100%)', color: '#ffffff' },
-      { bg: 'linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)', color: '#ffffff' },
-      { bg: 'linear-gradient(135deg, #831843 0%, #ec4899 100%)', color: '#ffffff' }
+      { bg: '#1f2435', color: '#ffffff' },
+      { bg: '#b80028', color: '#ffffff' },
+      { bg: '#0f5e52', color: '#ffffff' },
+      { bg: '#8a3b12', color: '#ffffff' },
+      { bg: '#3f3f46', color: '#ffffff' },
+      { bg: '#1e3a8a', color: '#ffffff' }
     ];
 
     let hash = 0;
@@ -263,21 +156,23 @@ export class MainComponent implements OnInit, OnDestroy {
     return { initial, bg: p.bg, color: p.color };
   }
 
-  /** Obté l'especialitat o gremi principal a partir del nom o biografia */
+  /** Categoria principal (clau de CATEGORIES.*) deduïda del nom comercial i de la descripció */
   getProSpeciality(pro: Usuari): string {
-    const nom = pro.nom || '';
-    const match = nom.match(/\((.*?)\)/);
-    if (match && match[1]) {
-      return match[1];
-    }
-    const bio = (pro.bio || '').toLowerCase();
-    if (bio.includes('lampist') || bio.includes('canonad')) return 'Lampisteria';
-    if (bio.includes('electr')) return 'Electricitat';
-    if (bio.includes('pint')) return 'Pintura & Decoració';
-    if (bio.includes('clima') || bio.includes('aerot')) return 'Climatització';
-    if (bio.includes('fust')) return 'Fusteria';
-    return 'Professional Verificat';
+    const text = `${pro.nom || ''} ${pro.bio || ''}`.toLowerCase();
+    const regles: [RegExp, string][] = [
+      [/lampist|fontan|canonad/, 'Lampisteria'],
+      [/clima|aerot|aire condicionat/, 'Climatització'],
+      [/electr/, 'Electricitat'],
+      [/pint|decoraci/, 'Pintura'],
+      [/serraller|obertura de portes|seguretat/, 'Serralleria'],
+      [/fuster|ebenist/, 'Fusteria'],
+      [/jard|paisatg/, 'Jardineria'],
+      [/netej|desinfec/, 'Neteja'],
+      [/reform|constru|obres/, 'Reformes i Obres']
+    ];
+    return regles.find(([re]) => re.test(text))?.[1] ?? 'Altres Serveis';
   }
+
 
   constructor(
     private readonly dashboardService: DashboardService,
@@ -303,8 +198,6 @@ export class MainComponent implements OnInit, OnDestroy {
     if (this.routerEventsSub) {
       this.routerEventsSub.unsubscribe();
     }
-    this.stopProCarouselTimer();
-    if (this.proTransitionTimeout) clearTimeout(this.proTransitionTimeout);
   }
 
   ngOnInit(): void {
@@ -317,7 +210,6 @@ export class MainComponent implements OnInit, OnDestroy {
     this.usuariService.getProfessionals().subscribe({
       next: (users) => {
         this.allUsuaris = users ?? [];
-        this.startProCarouselTimer();
       },
       error: () => {}
     });
@@ -359,10 +251,8 @@ export class MainComponent implements OnInit, OnDestroy {
         (r.treballadorNom && (r.treballadorNom.toLowerCase().trim() === qNom || (qId && r.treballadorNom.toLowerCase().trim() === qId))) ||
         (r.treballadorId && (r.treballadorId.toLowerCase().trim() === qId || (qNom && r.treballadorId.toLowerCase().trim() === qNom)))
     );
+    // Sense ressenyes no hi ha puntuació (abans s'inventava un 5.0 per als verificats)
     if (list.length === 0) {
-      if (typeof pro !== 'string' && pro.verificat) {
-        return { mitjana: '5.0', total: 1 };
-      }
       return null;
     }
     const avg = list.reduce((a, b) => a + b.puntuacio, 0) / list.length;

@@ -196,9 +196,9 @@ export class TasquesOfertesComponent implements OnInit {
         (r.treballadorNom && r.treballadorNom.toLowerCase().trim() === q) ||
         (r.treballadorId && r.treballadorId.toLowerCase().trim() === q)
     );
+    // Sense ressenyes no es mostra cap puntuació (abans s'inventava un 4.9 amb 3 valoracions)
     if (reviews.length === 0) {
-      // Fallback per defecte per als professionals verificats d'AVISA
-      return { mitjana: '4.9', total: 3 };
+      return null;
     }
     const avg = reviews.reduce((acc, curr) => acc + curr.puntuacio, 0) / reviews.length;
     return {

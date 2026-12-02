@@ -157,6 +157,12 @@ export const en = {
     "PRO_CAROUSEL_VERIFIED_BADGE": "AVISA Verified",
     "PRO_CAROUSEL_BTN_PROFILE": "View Profile",
     "PRO_CAROUSEL_NO_PROS": "No verified professionals available at this time.",
+    "PROS_SEE_ALL": "See them all",
+    "PROS_CRITERI": "Only phone-verified professionals, ranked by real client ratings.",
+    "PROS_NEW": "New on AVISA",
+    "PROS_REVIEWS_ONE": "1 review",
+    "PROS_REVIEWS": "{{count}} reviews",
+    "PROS_SUBTITLE": "Local companies and self-employed pros whose identity and phone AVISA has checked.",
     "INCIDENCIES_TITLE": "Latest client requests",
     "OFERTES_TITLE": "Professional services & quotes",
     "VEURE_TOTES": "View all",
@@ -339,7 +345,8 @@ export const en = {
     "POPULAR_SERVICES": "Popular Services",
     "NAV_AREAS": "Navigation & Areas",
     "SECURITY_LEGAL": "Security & Legal",
-    "RIGHTS": "© 2026 AVISA Platform. All rights reserved. Web & mobile sync guaranteed."
+    "RIGHTS": "© 2026 AVISA Platform. All rights reserved. Web & mobile sync guaranteed.",
+    "POWERED_CTA": "Want a site or app like this?"
   },
   "COMMUNITY_PRO": {
     "BREADCRUMB_PROS": "About Us",

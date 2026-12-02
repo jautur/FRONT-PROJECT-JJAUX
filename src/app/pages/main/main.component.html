@@ -180,230 +180,58 @@
 
 
     <!-- ============================================================== -->
-    <!-- CARRUSEL ESTIL TWITCH DE PROFESSIONALS DE CONFIANÇA RECOMANATS -->
+    <!-- PROFESSIONALS DE CONFIANÇA RECOMANATS                           -->
+    <!-- Selecció honesta: verificats, amb perfil omplert i ordenats per -->
+    <!-- valoració real. Sense puntuacions inventades ni rotació automàtica. -->
     <!-- ============================================================== -->
-    <section
-      class="twitch-carousel-section"
-      id="professionals-verificats-carrusel"
-      (mouseenter)="pauseProCarousel()"
-      (mouseleave)="resumeProCarousel()"
-    >
-      <div class="twitch-carousel-header">
-        <div class="twitch-carousel-title-group">
+    <section class="pros-section" id="professionals-recomanats" *ngIf="prosRecomanats.length > 0">
+      <div class="pros-head">
+        <div>
           <span class="carousel-eyebrow">{{ 'HOME.PRO_CAROUSEL_EYEBROW' | translate }}</span>
-          <h3 class="carousel-title">{{ 'HOME.PRO_CAROUSEL_TITLE' | translate }}</h3>
-          <p class="carousel-subtitle">{{ 'HOME.PRO_CAROUSEL_SUBTITLE' | translate }}</p>
+          <h2 class="pros-title">{{ 'HOME.PRO_CAROUSEL_TITLE' | translate }}</h2>
+          <p class="pros-sub">{{ 'HOME.PROS_SUBTITLE' | translate }}</p>
         </div>
-        <div class="carousel-live-indicator" *ngIf="verifiedProfessionals.length > 1">
-          <span class="live-dot" [class.paused]="isProCarouselPaused"></span>
-          <span class="live-label">{{ isProCarouselPaused ? 'En pausa' : 'Rotació activa' }}</span>
-        </div>
+        <a [routerLink]="getNavUrl('/sobre-nosaltres')" class="pros-see-all">
+          {{ 'HOME.PROS_SEE_ALL' | translate }} <span aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <div class="no-pros-msg" *ngIf="verifiedProfessionals.length === 0">
-        <p>{{ 'HOME.PRO_CAROUSEL_NO_PROS' | translate }}</p>
-      </div>
-
-      <!-- ESCENARI TWITCH: PREV, CENTER (GRAN), NEXT -->
-      <div class="twitch-carousel-stage" [class.is-transitioning]="isProCarouselTransitioning" *ngIf="verifiedProfessionals.length > 0">
-        <!-- FLETXA ALS COSTATS DEL CARRUSEL: ESQUERRA (ANTERIOR) -->
-        <button
-          type="button"
-          class="carousel-nav-arrow btn-nav-prev"
-          *ngIf="verifiedProfessionals.length > 1"
-          (click)="goToPrevPro()"
-          aria-label="Passar a la targeta anterior"
-          title="Anterior"
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-
-        <!-- TARGETA PREVISUALITZACIÓ ANTERIOR (ESQUERRA) -->
-        <div
-          class="side-preview-card prev-card"
-          *ngIf="prevPro as prev"
-          (click)="goToPrevPro()"
-          [title]="'Veure professional anterior: ' + prev.nom"
-          role="button"
-          tabindex="0"
-          (keydown.enter)="goToPrevPro()"
-        >
-          <div class="side-card-bg" [style.backgroundImage]="getProSideBackground(prev)"></div>
-          <div class="side-card-glass">
-            <button
-              type="button"
-              class="btn-side-arrow"
-              (click)="$event.stopPropagation(); goToPrevPro()"
-              aria-label="Professional anterior"
-              title="Anterior"
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <div class="side-card-info">
-              <div class="side-avatar" [style.background]="getProFotoPerfil(prev) ? 'transparent' : getCompanyLogo(prev).bg">
-                <img *ngIf="getProFotoPerfil(prev) as isotip" [src]="isotip" [alt]="prev.nom" class="pro-isotip-img" />
-                <span *ngIf="!getProFotoPerfil(prev)">{{ getCompanyLogo(prev).initial }}</span>
-              </div>
-              <div class="side-meta">
-                <h5 class="side-pro-name">{{ prev.nom }}</h5>
-                <span class="side-pro-spec" *ngIf="getProSpeciality(prev) as spec">{{ spec }}</span>
+      <ul class="pros-grid">
+        <li *ngFor="let pro of prosRecomanats">
+          <a class="pro-card" [routerLink]="[getNavUrl('/perfil'), pro.id]" [attr.aria-label]="getNomComercial(pro)">
+            <div class="pro-card-top">
+              <img *ngIf="getProFotoPerfil(pro) as foto; else inicials" class="pro-avatar" [src]="foto" alt="" width="52" height="52" loading="lazy" />
+              <ng-template #inicials>
+                <span class="pro-avatar" [style.background]="getCompanyLogo(pro).bg" [style.color]="getCompanyLogo(pro).color" aria-hidden="true">
+                  {{ getCompanyLogo(pro).initial }}
+                </span>
+              </ng-template>
+              <div class="pro-id">
+                <h3 class="pro-name">{{ getNomComercial(pro) }}</h3>
+                <span class="pro-cat">{{ ('CATEGORIES.' + getProSpeciality(pro)) | translate }}</span>
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- TARGETA PRINCIPAL EN GRAN (SHOWCASE HERO CENTRAL) -->
-        <article class="main-showcase-card" *ngIf="currentPro as pro">
-          <div class="showcase-banner" [style.backgroundImage]="getProMainBackground(pro)">
-            <div class="banner-gradient-overlay"></div>
-            
-            <div class="banner-top-chips">
-              <span class="chip-verified">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
+            <p class="pro-bio">{{ pro.bio }}</p>
+
+            <div class="pro-card-foot">
+              <span class="pro-verified">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 {{ 'HOME.PRO_CAROUSEL_VERIFIED_BADGE' | translate }}
               </span>
-              <span class="chip-speciality" *ngIf="getProSpeciality(pro) as spec">{{ spec }}</span>
-            </div>
-
-            <div class="banner-bottom-info" *ngIf="getRatingInfo(pro) as r">
-              <div class="rating-chip">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="#fbbf24" style="margin-right: 3px;">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-                <strong>{{ r.mitjana }}</strong>
-                <span class="rating-sub">({{ r.total }} {{ r.total === 1 ? 'opinió' : 'opinions' }})</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="showcase-details">
-            <div class="pro-header-brand">
-              <div class="brand-logo" [style.background]="getProFotoPerfil(pro) ? 'transparent' : getCompanyLogo(pro).bg">
-                <img *ngIf="getProFotoPerfil(pro) as isotip" [src]="isotip" [alt]="pro.nom" class="pro-isotip-img" />
-                <span *ngIf="!getProFotoPerfil(pro)" class="brand-monogram">{{ getCompanyLogo(pro).initial }}</span>
-                <span class="brand-verified-tick" [title]="'HOME.PRO_CAROUSEL_VERIFIED_BADGE' | translate">
-                  <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
+              <ng-container *ngIf="getRatingInfo(pro) as r; else nouPro">
+                <span class="pro-rating">
+                  <span class="pro-star" aria-hidden="true">★</span> {{ r.mitjana }}
+                  <small>· {{ r.total === 1 ? ('HOME.PROS_REVIEWS_ONE' | translate) : ('HOME.PROS_REVIEWS' | translate: { count: r.total }) }}</small>
                 </span>
-              </div>
-
-              <div class="brand-text">
-                <h4 class="showcase-name">
-                  <a [routerLink]="[getNavUrl('/perfil'), pro.id]" class="showcase-name-link" [title]="pro.nom">{{ pro.nom }}</a>
-                </h4>
-                <span class="showcase-role">Professional recomanat & homologat AVISA</span>
-              </div>
+              </ng-container>
+              <ng-template #nouPro><span class="pro-new">{{ 'HOME.PROS_NEW' | translate }}</span></ng-template>
             </div>
+          </a>
+        </li>
+      </ul>
 
-            <p class="showcase-bio">
-              {{ pro.bio || 'Professional qualificat de confiança amb serveis garantits a la comunitat AVISA.' }}
-            </p>
-
-            <div class="showcase-perks">
-              <span class="perk-badge">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Verificació oficial
-              </span>
-              <span class="perk-badge">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#3b82f6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-                Pressupost transparent
-              </span>
-              <span class="perk-badge">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-                Garantia AVISA
-              </span>
-            </div>
-
-            <div class="showcase-cta-bar">
-              <a [routerLink]="[getNavUrl('/perfil'), pro.id]" class="btn-showcase-profile">
-                <span>{{ 'HOME.PRO_CAROUSEL_BTN_PROFILE' | translate }}</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- TARGETA PREVISUALITZACIÓ SEGÜENT (DRETA) -->
-        <div
-          class="side-preview-card next-card"
-          *ngIf="nextPro as next"
-          (click)="goToNextPro()"
-          [title]="'Veure professional següent: ' + next.nom"
-          role="button"
-          tabindex="0"
-          (keydown.enter)="goToNextPro()"
-        >
-          <div class="side-card-bg" [style.backgroundImage]="getProSideBackground(next)"></div>
-          <div class="side-card-glass">
-            <button
-              type="button"
-              class="btn-side-arrow"
-              (click)="$event.stopPropagation(); goToNextPro()"
-              aria-label="Professional següent"
-              title="Següent"
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-            <div class="side-card-info">
-              <div class="side-avatar" [style.background]="getProFotoPerfil(next) ? 'transparent' : getCompanyLogo(next).bg">
-                <img *ngIf="getProFotoPerfil(next) as isotip" [src]="isotip" [alt]="next.nom" class="pro-isotip-img" />
-                <span *ngIf="!getProFotoPerfil(next)">{{ getCompanyLogo(next).initial }}</span>
-              </div>
-              <div class="side-meta">
-                <h5 class="side-pro-name">{{ next.nom }}</h5>
-                <span class="side-pro-spec" *ngIf="getProSpeciality(next) as spec">{{ spec }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FLETXA ALS COSTATS DEL CARRUSEL: DRETA (SEGÜENT) -->
-        <button
-          type="button"
-          class="carousel-nav-arrow btn-nav-next"
-          *ngIf="verifiedProfessionals.length > 1"
-          (click)="goToNextPro()"
-          aria-label="Passar a la targeta següent"
-          title="Següent"
-        >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-      </div>
-
-      <!-- INDICADORS DE POSICIÓ / PAGINACIÓ (DOTS TWITCH) -->
-      <div class="twitch-carousel-dots" *ngIf="verifiedProfessionals.length > 1">
-        <button
-          type="button"
-          *ngFor="let p of verifiedProfessionals; let idx = index"
-          class="carousel-dot-btn"
-          [class.active]="idx === (currentProIndex % verifiedProfessionals.length)"
-          (click)="goToProIndex(idx)"
-          [attr.aria-label]="'Professional ' + (idx + 1) + ': ' + p.nom"
-          [title]="p.nom"
-        >
-          <span class="dot-bar"></span>
-        </button>
-      </div>
+      <p class="pros-criteri">{{ 'HOME.PROS_CRITERI' | translate }}</p>
     </section>
 
     <ng-container *ngIf="!isAppPage">
@@ -730,6 +558,12 @@
 
       <div class="footer-bottom">
         <p>{{ 'FOOTER.RIGHTS' | translate }}</p>
+        <!-- Crèdit discret de l'autor -->
+        <a class="footer-powered" href="https://jaumetur.es" target="_blank" rel="noopener">
+          <span class="footer-powered-label">Powered by</span>
+          <span class="footer-powered-brand">jaumetur.es</span>
+          <span class="footer-powered-cta">{{ 'FOOTER.POWERED_CTA' | translate }} ↗</span>
+        </a>
       </div>
     </footer>
     </ng-container>

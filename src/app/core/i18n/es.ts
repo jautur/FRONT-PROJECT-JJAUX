@@ -157,6 +157,12 @@ export const es = {
     "PRO_CAROUSEL_VERIFIED_BADGE": "Verificado AVISA",
     "PRO_CAROUSEL_BTN_PROFILE": "Ver Perfil",
     "PRO_CAROUSEL_NO_PROS": "En este momento no hay profesionales verificados disponibles.",
+    "PROS_SEE_ALL": "Verlos todos",
+    "PROS_CRITERI": "Solo profesionales verificados por teléfono, ordenados por la valoración real de los clientes.",
+    "PROS_NEW": "Nuevo en AVISA",
+    "PROS_REVIEWS_ONE": "1 opinión",
+    "PROS_REVIEWS": "{{count}} opiniones",
+    "PROS_SUBTITLE": "Empresas y autónomos de la comarca con identidad y teléfono comprobados por AVISA.",
     "INCIDENCIES_TITLE": "Últimas incidencias de clientes",
     "OFERTES_TITLE": "Ofertas y servicios de profesionales",
     "VEURE_TOTES": "Ver todas",
@@ -339,7 +345,8 @@ export const es = {
     "POPULAR_SERVICES": "Servicios populares",
     "NAV_AREAS": "Navegación y Áreas",
     "SECURITY_LEGAL": "Seguridad y Legal",
-    "RIGHTS": "© 2026 AVISA Platform. Todos los derechos reservados. Conexión web y móvil garantizada."
+    "RIGHTS": "© 2026 AVISA Platform. Todos los derechos reservados. Conexión web y móvil garantizada.",
+    "POWERED_CTA": "¿Quieres una web o app así?"
   },
   "COMMUNITY_PRO": {
     "BREADCRUMB_PROS": "Sobre Nosotros",
