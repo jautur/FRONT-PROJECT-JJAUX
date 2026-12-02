@@ -28,7 +28,7 @@
   color: #ff1744;
 }
 .breadcrumb-separator {
-  color: var(--border-subtle, #d6d0c4);
+  color: var(--color-text-dim, #a8a294);
 }
 .breadcrumb-current {
   color: var(--color-text, #09090c);

@@ -56,10 +56,10 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
-  background: #ede8df;
+  background: var(--bg-surface, #ede8df);
   padding: 0.4rem;
   border-radius: 14px;
-  border: 1px solid #dcd5c7;
+  border: 1px solid var(--border-subtle, #dcd5c7);
 }
 
 .mode-tab-btn {
@@ -183,7 +183,7 @@ input:focus, select:focus, textarea:focus {
 .label-main {
   font-weight: 800;
   font-size: 0.95rem;
-  color: #09090c;
+  color: var(--color-text, #09090c);
 }
 
 .label-hint {
@@ -245,8 +245,8 @@ input:focus, select:focus, textarea:focus {
 }
 
 .selected-incident-preview {
-  background: #faf8f4;
-  border: 1px solid #e5e0d5;
+  background: var(--bg-surface, #faf8f4);
+  border: 1px solid var(--border-subtle, #e5e0d5);
   border-left: 4px solid var(--neon, #ff1744);
   border-radius: 12px;
   padding: 1.1rem 1.25rem;
@@ -289,11 +289,11 @@ input:focus, select:focus, textarea:focus {
 
 .preview-budget-badge {
   font-size: 0.82rem;
-  color: #636058;
+  color: var(--color-text-dim, #636058);
 }
 
 .preview-budget-badge strong {
-  color: #09090c;
+  color: var(--color-text, #09090c);
   font-weight: 800;
   font-size: 0.95rem;
 }
@@ -302,14 +302,14 @@ input:focus, select:focus, textarea:focus {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 800;
-  color: #09090c;
+  color: var(--color-text, #09090c);
   line-height: 1.35;
 }
 
 .preview-desc {
   margin: 0;
   font-size: 0.88rem;
-  color: #636058;
+  color: var(--color-text-muted, #636058);
   line-height: 1.45;
 }
 
@@ -320,17 +320,18 @@ input:focus, select:focus, textarea:focus {
   flex-wrap: wrap;
   gap: 0.5rem;
   padding-top: 0.45rem;
-  border-top: 1px dashed #e2ded5;
+  border-top: 1px dashed var(--border-subtle, #e2ded5);
   font-size: 0.8rem;
-  color: #7d7a72;
+  color: var(--color-text-dim, #7d7a72);
 }
 
 .preview-client strong {
-  color: #09090c;
+  color: var(--color-text, #09090c);
 }
 
 .preview-id code {
-  background: #eeeae0;
+  background: var(--bg-surface-elevated, #eeeae0);
+  color: var(--color-text, #09090c);
   padding: 0.15rem 0.4rem;
   border-radius: 4px;
   font-size: 0.76rem;

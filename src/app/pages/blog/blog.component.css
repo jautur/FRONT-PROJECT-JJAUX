@@ -18,7 +18,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #636058;
+  color: var(--color-text-muted, #636058);
   text-decoration: none;
   font-weight: 600;
   transition: color 0.2s ease;
@@ -27,7 +27,7 @@
   color: #ff1744;
 }
 .breadcrumb-separator {
-  color: #d6d0c4;
+  color: var(--color-text-dim, #a8a294);
 }
 .breadcrumb-current {
   color: var(--color-text, #09090c);
