@@ -68,20 +68,27 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
           </button>
         </div>
 
-        <!-- CAS 2: iOS Safari - Guia d'accions manuals d'Apple -->
-        <div *ngIf="pwaService.isIosSafari() && !pwaService.canInstall()" class="ios-guide">
+        <!-- CAS 2: guia pas a pas per crear l'accés directe (iOS Safari o Android) -->
+        <div *ngIf="pwaService.isIosSafari() || pwaService.isAndroid()" class="ios-guide">
+          <p class="pwa-manual-title">{{ 'PWA.MANUAL_TITLE' | translate }}</p>
           <ol class="ios-steps">
             <li class="ios-step">
               <span class="step-number">1</span>
               <span class="step-icon" aria-hidden="true">
-                <!-- Icona de compartir Safari (quadrat amb fletxa cap amunt) -->
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <!-- iOS: icona de compartir Safari (quadrat amb fletxa cap amunt) -->
+                <svg *ngIf="pwaService.isIosSafari()" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
                   <polyline points="16 6 12 2 8 6"></polyline>
                   <line x1="12" y1="2" x2="12" y2="15"></line>
                 </svg>
+                <!-- Android: icona del menú de tres punts -->
+                <svg *ngIf="!pwaService.isIosSafari()" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <circle cx="12" cy="5" r="2"></circle>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <circle cx="12" cy="19" r="2"></circle>
+                </svg>
               </span>
-              <span class="step-text">{{ 'PWA.IOS_STEP_1' | translate }}</span>
+              <span class="step-text">{{ (pwaService.isIosSafari() ? 'PWA.IOS_STEP_1' : 'PWA.ANDROID_STEP_1') | translate }}</span>
             </li>
             <li class="ios-step">
               <span class="step-number">2</span>
@@ -93,7 +100,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
                   <line x1="8" y1="12" x2="16" y2="12"></line>
                 </svg>
               </span>
-              <span class="step-text">{{ 'PWA.IOS_STEP_2' | translate }}</span>
+              <span class="step-text">{{ (pwaService.isIosSafari() ? 'PWA.IOS_STEP_2' : 'PWA.ANDROID_STEP_2') | translate }}</span>
             </li>
             <li class="ios-step">
               <span class="step-number">3</span>
@@ -103,10 +110,17 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </span>
-              <span class="step-text">{{ 'PWA.IOS_STEP_3' | translate }}</span>
+              <span class="step-text">{{ (pwaService.isIosSafari() ? 'PWA.IOS_STEP_3' : 'PWA.ANDROID_STEP_3') | translate }}</span>
+            </li>
+            <li class="ios-step">
+              <span class="step-number">4</span>
+              <span class="step-icon" aria-hidden="true">
+                <img src="logo.svg" alt="" width="18" height="18" />
+              </span>
+              <span class="step-text">{{ 'PWA.STEP_OPEN' | translate }}</span>
             </li>
           </ol>
-          <button type="button" class="btn-ios-done" (click)="dismiss()">
+          <button *ngIf="!pwaService.canInstall()" type="button" class="btn-ios-done" (click)="dismiss()">
             {{ 'PWA.IOS_CLOSE' | translate }}
           </button>
         </div>

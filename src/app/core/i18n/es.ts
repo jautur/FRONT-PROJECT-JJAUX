@@ -945,7 +945,12 @@ export const es = {
     "IOS_STEP_1": "Pulsa el botón Compartir en Safari (en la barra inferior)",
     "IOS_STEP_2": "Desplaza hacia abajo y selecciona 'Añadir a pantalla de inicio'",
     "IOS_STEP_3": "Toca 'Añadir' en la esquina superior derecha",
-    "IOS_CLOSE": "Entendido"
+    "IOS_CLOSE": "Entendido",
+"MANUAL_TITLE": "Paso a paso para crear el acceso directo:",
+"ANDROID_STEP_1": "Toca el menú ⋮ de Chrome (esquina superior derecha)",
+"ANDROID_STEP_2": "Selecciona 'Instalar aplicación' o 'Añadir a la pantalla de inicio'",
+"ANDROID_STEP_3": "Confirma con 'Instalar' o 'Añadir'",
+"STEP_OPEN": "Abre AVISA desde el nuevo icono de tu pantalla de inicio"
   },
   "ERRORS": {
     "REQUIRED_FIELDS": "Es necesario rellenar todos los campos obligatorios.",
