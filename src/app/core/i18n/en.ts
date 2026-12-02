@@ -35,6 +35,8 @@ export const en = {
     "INICI": "Home",
     "TASQUES": "Tasks",
     "BLOG": "Blog",
+    "ENTRAR": "Sign in",
+    "SALTA_CONTINGUT": "Skip to main content",
     "BLOG_GUIES": "Blog & Guides",
     "TASQUES_OFERTES": "Tasks & Offers",
     "PROFESSIONALS": "About Us",

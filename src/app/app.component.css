@@ -10,11 +10,16 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-page, #f7f3ed);
+  /* Fons amb un degradat càlid molt suau sota la capçalera, en lloc d'un color pla */
+  background:
+    radial-gradient(1100px 420px at 50% -60px, rgba(255, 23, 68, 0.055), transparent 70%),
+    radial-gradient(900px 600px at 100% 100%, rgba(9, 9, 12, 0.035), transparent 70%),
+    var(--bg-page, #f7f3ed);
+  background-attachment: fixed;
 }
 
 .shell.not-home-page .content {
-  background-color: var(--bg-page, #f7f3ed);
+  background-color: transparent;
   padding-top: calc(104px + env(safe-area-inset-top, 0px)); /* 72px capçalera + 32px respiració visual + zona del notch */
   padding-bottom: 4rem;
   padding-left: 1.5rem;
@@ -44,7 +49,7 @@
   box-sizing: border-box;
   z-index: 100;
   background-color: #09090c;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
   border-bottom: 1px solid #1f1f28;
 
   /* Amagada inicialment a dalt de tot de la portada (scrollY <= 70) */
@@ -92,37 +97,15 @@
   cursor: pointer;
 }
 
-/* Enllaços de navegació que acompanyen AVISA a la barra superior:
-   Amagats per defecte quan el ratolí no està a sobre, es mostren suaument en fer hover */
+/* Enllaços de navegació que acompanyen AVISA a la barra superior.
+   Sempre visibles a escriptori: abans només apareixien en passar el ratolí
+   i les seccions principals quedaven amagades. */
 .topbar-links-inline {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   white-space: nowrap;
-  max-width: 0;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  overflow: hidden;
-  margin-left: 0;
-  transform: translateX(-10px);
-  transition: max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.25s ease,
-              visibility 0.25s ease,
-              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              margin-left 0.3s ease;
-}
-
-/* Es mostren en passar el ratolí per sobre de la capçalera */
-.topbar:hover .topbar-links-inline,
-.topbar-center-group:hover .topbar-links-inline {
-  max-width: 520px;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  overflow: visible;
   margin-left: 1.25rem;
-  transform: translateX(0);
 }
 
 .top-nav-link {
@@ -152,7 +135,6 @@
   border-color: #ff1744;
   color: #ffffff;
   box-shadow: 0 0 14px rgba(255, 23, 68, 0.3);
-  transform: translateY(-1px);
 }
 
 .top-nav-link:hover svg {
@@ -675,7 +657,7 @@
   width: 300px;
   background: #0b0b0f; /* Negre profund */
   color: var(--color-bone, #f5f4ef);
-  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.7);
+  box-shadow: none;
   z-index: 95;
   display: flex;
   flex-direction: column;
@@ -687,6 +669,8 @@
 
 .sidebar-left.open {
   transform: translateX(0);
+  /* L'ombra només quan el menú és obert: tancat, es veia com una franja fosca a l'esquerra */
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.35);
 }
 
 .sidebar-header {
@@ -994,32 +978,6 @@
   font-weight: 900;
   padding: 0.15rem 0.45rem;
   border-radius: 9999px;
-}
-
-.btn-hide-menu {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0.9rem;
-  margin-top: 1.5rem;
-  border-radius: 8px;
-  color: #cbd5e1;
-  background: #202737;
-  border: 1px dashed #3b4865;
-  font-size: 0.88rem;
-  font-weight: 800;
-  cursor: pointer;
-  width: 100%;
-  box-sizing: border-box;
-  text-align: left;
-  transition: all 0.2s ease;
-}
-
-.btn-hide-menu:hover {
-  background: rgba(255, 23, 68, 0.12);
-  border-color: var(--neon, #ff1744);
-  color: var(--neon, #ff1744);
-  transform: translateX(-3px);
 }
 
 /* Fons fosc per a mòbils */
@@ -1382,25 +1340,63 @@
   }
 }
 
-/* Ocultació estricta en tauletes o dispositius tàctils sense ratolí */
-@media (max-width: 991px), (hover: none) {
+/* Per sota de 992px els enllaços viuen al menú lateral i a la barra inferior */
+@media (max-width: 991px) {
   .topbar-links-inline {
     display: none !important;
   }
 }
 
-/* Ajust compacte per a pantalles de portàtil mitjanes en fer hover */
-@media (min-width: 992px) and (max-width: 1200px) {
-  .topbar:hover .topbar-links-inline,
-  .topbar-center-group:hover .topbar-links-inline {
+/* Portàtils mitjans: els enllaços queden en icona (el title en dona el nom)
+   per no xocar amb el selector d'idioma i el perfil */
+@media (min-width: 992px) and (max-width: 1279px) {
+  .topbar-links-inline {
     margin-left: 0.75rem;
-    gap: 0.4rem;
-  }
-  .top-nav-link {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.78rem;
     gap: 0.35rem;
   }
+  .top-nav-link {
+    padding: 0.5rem;
+  }
+  .top-nav-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* El nom llarg d'un usuari no ha d'empènyer la capçalera */
+.profile-label {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Enllaç "Salta al contingut": invisible fins que rep el focus amb el teclat */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translate(-50%, -200%);
+  z-index: 2000;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--neon, #ff1744);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+.content:focus {
+  outline: none;
 }
 
 /* ============================================================== */
@@ -1850,3 +1846,11 @@ body.theme-app-dark .btn-confirm-accept {
   color: #ffffff !important;
 }
 
+
+/* A la versió web (fons clar) la barra inferior és fosca i opaca: el vidre
+   translúcid pensat per al tema fosc de /app es veia grisós sobre el fons clar */
+.shell:not(.theme-app-dark) .app-bottom-nav {
+  background: rgba(9, 9, 12, 0.94);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+}

@@ -35,6 +35,8 @@ export const va = {
     "INICI": "Inici",
     "TASQUES": "Tasques",
     "BLOG": "Blog",
+    "ENTRAR": "Entrar",
+    "SALTA_CONTINGUT": "Salta al contingut principal",
     "BLOG_GUIES": "Blog i Guies",
     "TASQUES_OFERTES": "Tasques i Ofertes",
     "PROFESSIONALS": "Sobre Nosaltres",

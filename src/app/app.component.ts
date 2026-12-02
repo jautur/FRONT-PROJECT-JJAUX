@@ -81,6 +81,14 @@ export class AppComponent implements OnInit, OnDestroy {
   /** Controla la visibilitat de la barra de navegació inferior de l'aplicació (/app) */
   showBottomNav = false;
 
+  /** Pantalla estreta (mòbil): també a la versió web es mostra la barra inferior */
+  isNarrow = typeof window !== 'undefined' && window.innerWidth <= 768;
+
+  /** La barra inferior es veu a l'entorn /app i, a la web, en pantalles de mòbil */
+  get mostrarBarraInferior(): boolean {
+    return this.showBottomNav || this.isNarrow;
+  }
+
   /** Indica si la sessió de l'usuari està en mode aplicació interactiva */
   isAppMode = false;
 
@@ -213,6 +221,7 @@ export class AppComponent implements OnInit, OnDestroy {
    */
   @HostListener('window:resize', [])
   onWindowResize(): void {
+    this.isNarrow = window.innerWidth <= 768;
     if (this.isMobile() && !this.menuOcultatPerUsuari && this.isHomePage) {
       this.menuObert = false;
     }
@@ -302,12 +311,14 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Tanca el modal de perfil si es prem la tecla Escape.
+   * La tecla Escape tanca el desplegable de perfil i, si no n'hi ha, el menú lateral.
    */
   @HostListener('document:keydown.escape', [])
   onEscapePress(): void {
     if (this.perfilDropdownObert) {
       this.perfilDropdownObert = false;
+    } else if (this.menuObert) {
+      this.tancarMenu();
     }
   }
 

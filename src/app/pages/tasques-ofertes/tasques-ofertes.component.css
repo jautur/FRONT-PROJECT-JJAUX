@@ -43,11 +43,20 @@
   line-height: 1.5;
 }
 
+.market-title-group {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Les accions es mantenen en una sola fila alineada a la dreta
+   (abans saltaven de línia i el botó negre quedava desplaçat) */
 .market-header-actions {
   display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  gap: 0.6rem;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   align-items: center;
+  justify-content: flex-end;
 }
 
 .btn-refresh-market {
@@ -1103,11 +1112,17 @@
     line-height: 1.45;
   }
 
+  /* Botó d'actualitzar petit a l'esquerra i botons d'acció a l'amplada que queda */
   .market-header-actions {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto 1fr;
     gap: 0.5rem;
+  }
+
+  .btn-create-task,
+  .btn-create-offer {
+    grid-column: 2;
   }
 
   .btn-create-task,
@@ -1251,10 +1266,6 @@
   .mobile-filter-selectors {
     grid-template-columns: 1fr;
     gap: 0.5rem;
-  }
-
-  .market-header-actions {
-    grid-template-columns: 1fr;
   }
 
   .btn-create-task,
