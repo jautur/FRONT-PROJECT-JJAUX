@@ -54,8 +54,6 @@ export class AppComponent implements OnInit, OnDestroy {
   /** Indica si estem a la pàgina principal d'inici */
   isHomePage = true;
 
-  /** Estat del desplegable de vista prèvia de perfil */
-  perfilDropdownObert = false;
 
   /** Estat de connexió a la xarxa */
   isOffline = false;
@@ -115,7 +113,6 @@ export class AppComponent implements OnInit, OnDestroy {
   ) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        this.perfilDropdownObert = false;
         const url = event.urlAfterRedirects || '';
         this.isHomePage = (url === '/' || url === '' || url.startsWith('/?') || url === '/inici' || url.startsWith('/inici?') || url.startsWith('/inici#')) && url.includes('landing=true');
         this.isAvisosPage = url.startsWith('/avisos') || url.startsWith('/app/avisos');
@@ -260,9 +257,6 @@ export class AppComponent implements OnInit, OnDestroy {
   toggleMenu(): void {
     this.menuObert = !this.menuObert;
     this.menuOcultatPerUsuari = !this.menuObert;
-    if (this.menuObert) {
-      this.perfilDropdownObert = false;
-    }
   }
 
   /**
@@ -284,44 +278,11 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Obre o tanca la vista prèvia desplegable de perfil.
-   */
-  togglePerfilDropdown(event?: Event): void {
-    if (event) {
-      event.stopPropagation();
-    }
-    this.perfilDropdownObert = !this.perfilDropdownObert;
-    if (this.perfilDropdownObert) {
-      this.menuObert = false;
-    }
-  }
-
-  /**
-   * Tanca la vista prèvia de perfil.
-   */
-  tancarPerfilDropdown(): void {
-    this.perfilDropdownObert = false;
-  }
-
-  /**
-   * Tanca el menú de perfil si es fa clic fora d'ell.
-   */
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    const target = event.target as HTMLElement;
-    if (!target.closest('.profile-dropdown-container')) {
-      this.perfilDropdownObert = false;
-    }
-  }
-
-  /**
-   * La tecla Escape tanca el desplegable de perfil i, si no n'hi ha, el menú lateral.
+   * La tecla Escape tanca el menú lateral.
    */
   @HostListener('document:keydown.escape', [])
   onEscapePress(): void {
-    if (this.perfilDropdownObert) {
-      this.perfilDropdownObert = false;
-    } else if (this.menuObert) {
+    if (this.menuObert) {
       this.tancarMenu();
     }
   }
@@ -439,16 +400,21 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Entorn app (/app o PWA instal·lada): té menú lateral; la web només mostra l'aparador */
+  get esEntornApp(): boolean {
+    return this.isAppPage || this.isAppMode;
+  }
+
   /**
-   * Determina si s'ha de mostrar el botó superior d'usuari/perfil a la capçalera.
-   * A la secció /app i a l'entorn de l'aplicació interactiva (on ja hi ha la barra de navegació
-   * inferior amb accés directe a PERFIL), el botó superior d'usuari s'elimina.
+   * Botó «Instal·la l'app» de la capçalera web: obre el diàleg natiu d'instal·lació
+   * o, si el navegador no en té (iOS Safari), la guia d'instal·lació.
    */
-  get showTopProfileBtn(): boolean {
-    if (this.showBottomNav) {
-      return false;
+  async instalarApp(): Promise<void> {
+    if (this.pwaService.canInstall()) {
+      await this.pwaService.promptInstall();
+    } else {
+      this.pwaService.openInstallGuide();
     }
-    return !this.isHomePage;
   }
 
   /**

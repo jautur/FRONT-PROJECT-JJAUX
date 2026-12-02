@@ -1,4 +1,4 @@
-<div class="shell" [class.theme-app-dark]="isAppPage || isAppMode" [class.has-solid-header]="isScrolled" [class.sidebar-open]="menuObert && isScrolled" [class.not-home-page]="!isHomePage" [class.has-bottom-nav]="mostrarBarraInferior" [class.is-landing]="isLanding">
+<div class="shell" [class.theme-app-dark]="isAppPage || isAppMode" [class.has-solid-header]="isScrolled" [class.sidebar-open]="menuObert && isScrolled" [class.not-home-page]="!isHomePage" [class.has-bottom-nav]="mostrarBarraInferior" [class.is-landing]="isLanding" [class.web-header]="!esEntornApp">
   <!-- Enllaç per saltar directament al contingut (navegació amb teclat) -->
   <a class="skip-link" href="#contingut-principal">{{ 'NAV.SALTA_CONTINGUT' | translate }}</a>
 
@@ -19,7 +19,7 @@
   <!-- Capçalera superior que es mostra exclusivament després de fer scroll cap avall o en pàgines secundàries -->
   <header class="topbar" [class.visible-bar]="!isHomePage || isScrolled" [class.solid-header]="isScrolled || !isHomePage">
     <!-- Botó per obrir/tancar el menú a l'esquerra -->
-    <div class="topbar-left">
+    <div class="topbar-left" *ngIf="esEntornApp">
       <button
         type="button"
         class="btn-menu-toggle"
@@ -112,117 +112,18 @@
         </button>
       </div>
 
-      <div class="profile-dropdown-container" *ngIf="showTopProfileBtn">
-        <button
-        type="button"
-        class="quick-profile-btn"
-        (click)="togglePerfilDropdown($event)"
-        [attr.aria-expanded]="perfilDropdownObert"
-        [title]="'PROFILE.TITOL_VISTA_PREVIA' | translate"
-      >
-        <span class="profile-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
-        </span>
-        <span class="profile-label">{{ authService.isLoggedIn() ? (authService.getCurrentUser()?.nom || ('COMMON.PERFIL' | translate)) : ('COMMON.PERFIL' | translate) }}</span>
-        <span class="profile-chevron" [class.rotated]="perfilDropdownObert" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </span>
+      <!-- A la web, l'única acció de la capçalera és instal·lar l'app (no hi ha perfil ni sessió a la web) -->
+      <button *ngIf="!esEntornApp" type="button" class="btn-topbar-install" (click)="instalarApp()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 21h14"></path>
+        </svg>
+        <span>{{ 'LANDING.CTA_INSTALL' | translate }}</span>
       </button>
-
-      <!-- MENÚ DESPLEGABLE ANCORAT SOTA EL BOTÓ DE PERFIL (NO AL MIG DE LA PANTALLA) -->
-      <div class="profile-dropdown-menu" *ngIf="perfilDropdownObert" (click)="$event.stopPropagation()">
-        <!-- Estat d'usuari connectat -->
-        <ng-container *ngIf="authService.isLoggedIn()">
-          <a
-            [routerLink]="getNavUrl('/perfil')"
-            class="dropdown-user-header"
-            (click)="tancarPerfilDropdown()"
-            [title]="'COMMON.PERFIL' | translate"
-            style="text-decoration: none; color: inherit;"
-          >
-            <div class="dropdown-avatar" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </div>
-            <div class="dropdown-user-info">
-              <span class="dropdown-user-name">{{ authService.getCurrentUser()?.nom }}</span>
-              <span class="dropdown-user-email">{{ authService.getCurrentUser()?.email }}</span>
-              <span class="dropdown-role-badge" [ngClass]="authService.getCurrentUser()?.rol">
-                {{ authService.getCurrentUser()?.rol | uppercase }}
-              </span>
-            </div>
-          </a>
-
-          <!-- Accions de la vista prèvia: Editar perfil i Tancar sessió -->
-          <div class="dropdown-actions">
-            <a [routerLink]="getNavUrl('/perfil')" class="dropdown-action-btn edit-profile-btn" (click)="tancarPerfilDropdown()">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                </svg>
-              </span>
-              <span>{{ 'PROFILE.EDITAR_PERFIL' | translate }}</span>
-            </a>
-
-            <button type="button" class="dropdown-action-btn logout-btn" (click)="logout(); tancarPerfilDropdown()">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                  <polyline points="16 17 21 12 16 7"></polyline>
-                  <line x1="21" y1="12" x2="9" y2="12"></line>
-                </svg>
-              </span>
-              <span>{{ 'PROFILE.TANCAR_SESSIO' | translate }}</span>
-            </button>
-          </div>
-        </ng-container>
-
-        <!-- Estat de visitant no connectat -->
-        <ng-container *ngIf="!authService.isLoggedIn()">
-          <div class="dropdown-guest-header">
-            <span class="guest-title">{{ 'PROFILE.ACCES_AVISA' | translate }}</span>
-            <p class="guest-desc">{{ 'PROFILE.DESC_GUEST' | translate }}</p>
-          </div>
-
-          <div class="dropdown-actions">
-            <a [routerLink]="getNavUrl('/login')" class="dropdown-action-btn primary-action-btn" (click)="tancarPerfilDropdown()">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-                  <polyline points="10 17 15 12 10 7"></polyline>
-                  <line x1="15" y1="12" x2="3" y2="12"></line>
-                </svg>
-              </span>
-              <span>{{ 'NAV.INICIAR_SESSIO' | translate }}</span>
-            </a>
-
-            <a [routerLink]="getNavUrl('/registre')" class="dropdown-action-btn secondary-action-btn" (click)="tancarPerfilDropdown()">
-              <span class="btn-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="8.5" cy="7" r="4"></circle>
-                  <line x1="20" y1="8" x2="20" y2="14"></line>
-                  <line x1="23" y1="11" x2="17" y2="11"></line>
-                </svg>
-              </span>
-              <span>{{ 'NAV.CREAR_COMPTE_REGISTRE' | translate }}</span>
-            </a>
-          </div>
-        </ng-container>
-      </div>
     </div>
-  </div>
 </header>
 
   <!-- MENÚ LATERAL A L'ESQUERRA -->
+  <ng-container *ngIf="esEntornApp">
   <aside class="sidebar-left" [class.open]="menuObert">
     <div class="sidebar-header">
       <!-- Marca sense enllaç: la web i l'app són entorns separats i no es pot passar d'un a l'altre amb un botó -->
@@ -459,6 +360,7 @@
 
   <!-- Fons fosc semitransparent quan el menú està obert en pantalles mitjanes/petites -->
   <div class="sidebar-backdrop" *ngIf="menuObert" (click)="tancarMenu()"></div>
+  </ng-container>
 
   <!-- Contingut de la pàgina -->
   <main class="content" id="contingut-principal" tabindex="-1">
