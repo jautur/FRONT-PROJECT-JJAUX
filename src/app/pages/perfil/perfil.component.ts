@@ -130,8 +130,7 @@ export class PerfilComponent implements OnInit {
    * Tanca la sessió actual de l'usuari i redirigeix al formulari d'inici de sessió.
    */
   tancarSessio(): void {
-    this.authService.logout();
-    this.router.navigate(['/login'], { queryParams: { message: 'Sessió tancada correctament.' } });
+    void this.authService.tancarSessio();
   }
 
   /**

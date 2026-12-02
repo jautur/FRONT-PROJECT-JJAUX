@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, catchError, map, of, tap } from 'rxjs';
 import { Usuari, RolUsuari } from '../../models/usuari.model';
@@ -53,6 +53,8 @@ export class AuthService {
 
   private readonly currentUserSubject = new BehaviorSubject<Usuari | null>(this.getCurrentUser());
   readonly currentUser$ = this.currentUserSubject.asObservable();
+
+  private readonly injector = inject(Injector);
 
   constructor(private readonly http: HttpClient) {}
 
@@ -213,6 +215,42 @@ export class AuthService {
       }),
       catchError(() => of(null))
     );
+  }
+
+  /**
+   * Tanca la sessió de forma completa i recarrega l'aplicació des del login.
+   *
+   * La recàrrega completa és el que evita que es barregen perfils: descarta tot l'estat en memòria
+   * (components, serveis, avisos pendents) que, en una simple navegació del router, sobreviuria
+   * i es mostraria a l'usuari següent. Abans d'esborrar el token dona de baixa les notificacions push
+   * d'aquest dispositiu, perquè no segueixin arribant a l'usuari que ha sortit.
+   */
+  async tancarSessio(missatge = 'Sessió tancada correctament.'): Promise<void> {
+    await this.donarDeBaixaPush();
+    this.logout();
+    window.location.replace(this.urlLogin(missatge));
+  }
+
+  /** Dona de baixa el push del dispositiu mentre encara hi ha token; mai impedeix tancar la sessió. */
+  private async donarDeBaixaPush(): Promise<void> {
+    try {
+      const { PushService } = await import('./push.service');
+      await Promise.race([
+        this.injector.get(PushService).desactivar(),
+        new Promise<void>((resolve) => setTimeout(resolve, 3000))
+      ]);
+    } catch {
+      // Sense suport de push o sense xarxa: es tanca la sessió igualment
+    }
+  }
+
+  /** URL absoluta del login (respecta el base href, p. ex. /avisa/) i, a l'app, el seu context /app. */
+  private urlLogin(missatge: string): string {
+    let appMode = false;
+    try { appMode = sessionStorage.getItem('avisa_app_mode') === 'true'; } catch {}
+    const url = new URL(appMode ? 'app/login' : 'login', document.baseURI);
+    url.searchParams.set('message', missatge);
+    return url.toString();
   }
 
   /**

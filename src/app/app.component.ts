@@ -252,9 +252,8 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   logout(): void {
-    this.authService.logout();
     this.avisosPendents = 0;
-    this.router.navigate(['/login'], { queryParams: { message: 'Sessió tancada correctament.' } });
+    void this.authService.tancarSessio();
   }
 
   /**
