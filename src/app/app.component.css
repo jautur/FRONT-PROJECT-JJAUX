@@ -10,11 +10,16 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-page, #f7f3ed);
+  /* Fons amb un degradat càlid molt suau sota la capçalera, en lloc d'un color pla */
+  background:
+    radial-gradient(1100px 420px at 50% -60px, rgba(255, 23, 68, 0.055), transparent 70%),
+    radial-gradient(900px 600px at 100% 100%, rgba(9, 9, 12, 0.035), transparent 70%),
+    var(--bg-page, #f7f3ed);
+  background-attachment: fixed;
 }
 
 .shell.not-home-page .content {
-  background-color: var(--bg-page, #f7f3ed);
+  background-color: transparent;
   padding-top: calc(104px + env(safe-area-inset-top, 0px)); /* 72px capçalera + 32px respiració visual + zona del notch */
   padding-bottom: 4rem;
   padding-left: 1.5rem;
@@ -44,7 +49,7 @@
   box-sizing: border-box;
   z-index: 100;
   background-color: #09090c;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
   border-bottom: 1px solid #1f1f28;
 
   /* Amagada inicialment a dalt de tot de la portada (scrollY <= 70) */
@@ -92,37 +97,15 @@
   cursor: pointer;
 }
 
-/* Enllaços de navegació que acompanyen AVISA a la barra superior:
-   Amagats per defecte quan el ratolí no està a sobre, es mostren suaument en fer hover */
+/* Enllaços de navegació que acompanyen AVISA a la barra superior.
+   Sempre visibles a escriptori: abans només apareixien en passar el ratolí
+   i les seccions principals quedaven amagades. */
 .topbar-links-inline {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   white-space: nowrap;
-  max-width: 0;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  overflow: hidden;
-  margin-left: 0;
-  transform: translateX(-10px);
-  transition: max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.25s ease,
-              visibility 0.25s ease,
-              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              margin-left 0.3s ease;
-}
-
-/* Es mostren en passar el ratolí per sobre de la capçalera */
-.topbar:hover .topbar-links-inline,
-.topbar-center-group:hover .topbar-links-inline {
-  max-width: 520px;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  overflow: visible;
   margin-left: 1.25rem;
-  transform: translateX(0);
 }
 
 .top-nav-link {
@@ -152,7 +135,6 @@
   border-color: #ff1744;
   color: #ffffff;
   box-shadow: 0 0 14px rgba(255, 23, 68, 0.3);
-  transform: translateY(-1px);
 }
 
 .top-nav-link:hover svg {
@@ -193,7 +175,7 @@
 }
 
 /* Costats esquerre i dret de la barra per equilibrar el centrat */
-.topbar-left, .topbar-right {
+ .topbar-right {
   display: flex;
   align-items: center;
   z-index: 2;
@@ -205,7 +187,7 @@
   gap: 0.65rem;
 }
 
-/* Selector d'idioma amb estil a conjunt amb quick-profile-btn */
+/* Selector d'idioma de la capçalera */
 .lang-switcher-btn {
   display: inline-flex;
   align-items: center;
@@ -268,381 +250,12 @@
 }
 
 /* Botó hamburguesa de menú a l'esquerra */
-.btn-menu-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: #14141b;
-  border: 1px solid #282836;
-  color: var(--color-bone, #f5f4ef);
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 800;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all 0.2s ease;
-}
 
-.btn-menu-toggle:hover {
-  background: rgba(255, 23, 68, 0.12);
-  border-color: var(--neon, #ff1744);
-  color: var(--neon, #ff1744);
-  box-shadow: 0 0 12px rgba(255, 23, 68, 0.3);
-}
-
-.hamburger-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--neon, #ff1744);
-  line-height: 1;
-}
-
-/* Botons de drecera a la dreta de la capçalera */
-.quick-profile-btn {
-  text-decoration: none;
-  color: var(--color-bone, #f5f4ef);
-  background: #14141b;
-  border: 1px solid #282836;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.quick-profile-btn:hover,
-.quick-profile-btn[aria-expanded="true"] {
-  background: rgba(255, 23, 68, 0.12);
-  border-color: var(--neon, #ff1744);
-  color: var(--neon, #ff1744);
-  box-shadow: 0 0 12px rgba(255, 23, 68, 0.3);
-}
-
-.profile-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-.profile-label {
-  display: inline-block;
-  max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  vertical-align: middle;
-}
-
-.profile-chevron {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 0.15rem;
-  transition: transform 0.25s ease;
-}
-
-.profile-chevron.rotated {
-  transform: rotate(180deg);
-}
 
 /* ============================================================== */
 /* MENÚ DESPLEGABLE DE PERFIL D'USUARI ANCORAT SOTA EL BOTÓ       */
 /* ============================================================== */
-.profile-dropdown-container {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
 
-.topbar-logout-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: rgba(255, 23, 68, 0.08);
-  border: 1px solid rgba(255, 23, 68, 0.28);
-  color: #ff5c5c;
-  padding: 0.48rem 0.85rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 800;
-  font-size: 0.82rem;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.topbar-logout-btn:hover {
-  background: rgba(255, 23, 68, 0.2);
-  border-color: #ff1744;
-  color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 23, 68, 0.25);
-}
-
-.user-logout-quick-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: rgba(255, 92, 92, 0.12);
-  border: 1px solid rgba(255, 92, 92, 0.3);
-  color: #ff5c5c;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  padding: 0;
-  flex-shrink: 0;
-}
-
-.user-logout-quick-btn:hover {
-  background: rgba(255, 23, 68, 0.3);
-  color: #ffffff;
-  border-color: #ff1744;
-  transform: scale(1.08);
-}
-
-.profile-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 290px;
-  max-width: calc(100vw - 1.5rem);
-  background: #0d0d12;
-  border: 1px solid #232332;
-  border-radius: 14px;
-  padding: 1.25rem 1.15rem;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 16px rgba(255, 23, 68, 0.15);
-  z-index: 1000;
-  box-sizing: border-box;
-  animation: dropdownSlideDown 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-  transform-origin: top right;
-}
-
-@keyframes dropdownSlideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.dropdown-user-header {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.5rem 0.6rem 0.85rem 0.6rem;
-  border-bottom: 1px solid #1c1c28;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  border-radius: 8px 8px 0 0;
-  transition: background 0.18s ease, color 0.18s ease;
-}
-
-.dropdown-user-header:hover {
-  background: rgba(255, 23, 68, 0.08);
-}
-
-.dropdown-user-header:hover .dropdown-user-name {
-  color: var(--neon, #ff1744);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.dropdown-user-header:hover .dropdown-avatar {
-  transform: scale(1.04);
-  box-shadow: 0 0 14px rgba(255, 23, 68, 0.55);
-}
-
-.dropdown-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #14141e;
-  border: 2px solid var(--neon, #ff1744);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--neon, #ff1744);
-  flex-shrink: 0;
-  box-shadow: 0 0 10px rgba(255, 23, 68, 0.35);
-}
-
-.dropdown-user-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  overflow: hidden;
-}
-
-.dropdown-user-name {
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--color-bone, #f5f4ef);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-
-.dropdown-user-email {
-  font-size: 0.76rem;
-  color: #8c8a80;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-
-.dropdown-role-badge {
-  font-size: 0.66rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  width: fit-content;
-  margin-top: 0.2rem;
-  border: 1px solid transparent;
-}
-
-.dropdown-role-badge.client {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--color-bone, #f5f4ef);
-  border-color: #38384a;
-}
-
-.dropdown-role-badge.professional {
-  background: rgba(255, 23, 68, 0.15);
-  color: var(--neon, #ff1744);
-  border-color: rgba(255, 23, 68, 0.4);
-}
-
-.dropdown-role-badge.admin {
-  background: rgba(245, 244, 239, 0.15);
-  color: #ffffff;
-  border-color: var(--neon, #ff1744);
-  box-shadow: 0 0 8px rgba(255, 23, 68, 0.35);
-}
-
-.dropdown-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 0.95rem;
-}
-
-.dropdown-action-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  text-decoration: none;
-  cursor: pointer;
-  box-sizing: border-box;
-  width: 100%;
-  transition: all 0.2s ease;
-  border: 1px solid transparent;
-}
-
-.dropdown-action-btn .btn-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-.edit-profile-btn {
-  background: #2a3346;
-  color: #ffffff;
-  border-color: #3b4865;
-}
-
-.edit-profile-btn:hover {
-  background: rgba(255, 23, 68, 0.12);
-  border-color: var(--neon, #ff1744);
-  color: var(--neon, #ff1744);
-  transform: translateX(3px);
-}
-
-.logout-btn {
-  background: rgba(255, 82, 82, 0.08);
-  color: #ff5252;
-  border-color: rgba(255, 82, 82, 0.22);
-}
-
-.logout-btn:hover {
-  background: #ff1744;
-  color: #ffffff;
-  border-color: #ff1744;
-  box-shadow: 0 0 14px rgba(255, 23, 68, 0.4);
-}
-
-.dropdown-guest-header {
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid #36425a;
-}
-
-.guest-title {
-  font-size: 0.95rem;
-  font-weight: 900;
-  color: var(--color-text, #ffffff);
-  display: block;
-  letter-spacing: 0.02em;
-}
-
-.guest-desc {
-  margin: 0.35rem 0 0;
-  font-size: 0.78rem;
-  color: #94a3b8;
-  line-height: 1.35;
-}
-
-.primary-action-btn {
-  background: var(--neon, #ff1744);
-  color: #ffffff;
-}
-
-.primary-action-btn:hover {
-  background: #ffffff;
-  color: var(--neon, #ff1744);
-  box-shadow: 0 0 16px rgba(255, 23, 68, 0.5);
-}
-
-.secondary-action-btn {
-  background: #2a3346;
-  color: #ffffff;
-  border-color: #3b4865;
-}
-
-.secondary-action-btn:hover {
-  background: rgba(255, 23, 68, 0.12);
-  border-color: var(--neon, #ff1744);
-  color: var(--neon, #ff1744);
-}
-
-.nav-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  flex-shrink: 0;
-}
 
 .quick-login-btn {
   text-decoration: none;
@@ -667,88 +280,7 @@
 /* ============================================================== */
 /* MENÚ LATERAL ESQUERRE (SIDEBAR) AMB PALETA NEGRE/BLANC/NEÓ      */
 /* ============================================================== */
-.sidebar-left {
-  position: fixed;
-  top: 76px;
-  left: 0;
-  bottom: 0;
-  width: 300px;
-  background: #0b0b0f; /* Negre profund */
-  color: var(--color-bone, #f5f4ef);
-  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.7);
-  z-index: 95;
-  display: flex;
-  flex-direction: column;
-  transform: translateX(-100%);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  border-right: 1px solid #1e1e28;
-  box-sizing: border-box;
-}
 
-.sidebar-left.open {
-  transform: translateX(0);
-}
-
-.sidebar-header {
-  padding: 1.25rem 1.4rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #1c1c26;
-}
-
-.sidebar-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.sidebar-brand-link {
-  text-decoration: none;
-  cursor: pointer;
-  padding: 0.35rem 0.65rem;
-  margin: -0.35rem -0.65rem;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.sidebar-brand-link:hover {
-  background: rgba(255, 255, 255, 0.05);
-  transform: translateX(2px);
-}
-
-.sidebar-brand-link:hover .brand-text {
-  color: var(--neon, #ff1744);
-}
-
-.sidebar-brand-link:hover .brand-switch-badge {
-  background: var(--neon, #ff1744);
-  color: #ffffff;
-  border-color: var(--neon, #ff1744);
-}
-
-.brand-switch-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 9999px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  background: #1c1c28;
-  color: var(--color-bone-muted, #bab8ae);
-  border: 1px solid #2e2e40;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.brand-badge-web {
-  background: #2563eb !important;
-}
 
 .brand-badge {
   background: var(--neon, #ff1744);
@@ -768,272 +300,15 @@
   color: var(--color-bone, #f5f4ef);
 }
 
-.btn-close-sidebar {
-  background: #15151c;
-  border: 1px solid #282836;
-  color: var(--color-bone-muted, #bab8ae);
-  font-size: 1.1rem;
-  cursor: pointer;
-  padding: 0.3rem 0.6rem;
-  border-radius: 6px;
-  font-weight: 800;
-  transition: all 0.2s ease;
-}
-
-.btn-close-sidebar:hover {
-  color: var(--neon, #ff1744);
-  border-color: var(--neon, #ff1744);
-}
 
 /* Fitxa de l'usuari connectat */
-.sidebar-user {
-  padding: 1.1rem 1.4rem;
-  background: #111116;
-  border-bottom: 1px solid #1c1c26;
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
 
-.user-avatar-circle {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #1a1a24;
-  border: 2px solid var(--neon, #ff1744);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  box-shadow: 0 0 10px rgba(255, 23, 68, 0.35);
-}
-
-.user-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  overflow: hidden;
-  flex: 1;
-}
-
-.user-name-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.user-name {
-  font-weight: 800;
-  font-size: 0.95rem;
-  color: var(--color-bone, #f5f4ef);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-
-.user-avisos-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: #171722;
-  border: 1px solid #2d2d3e;
-  color: var(--color-bone, #f5f4ef);
-  padding: 0.22rem 0.55rem;
-  border-radius: 9999px;
-  text-decoration: none;
-  font-size: 0.72rem;
-  font-weight: 800;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-
-.user-avisos-btn:hover {
-  background: rgba(255, 23, 68, 0.15);
-  border-color: var(--neon, #ff1744);
-  color: var(--neon, #ff1744);
-  box-shadow: 0 0 10px rgba(255, 23, 68, 0.35);
-  transform: scale(1.05);
-}
-
-.user-avisos-btn svg {
-  color: var(--neon, #ff1744);
-}
-
-.avisos-pill-count {
-  background: var(--neon, #ff1744);
-  color: #ffffff;
-  font-size: 0.65rem;
-  font-weight: 900;
-  padding: 0.05rem 0.38rem;
-  border-radius: 9999px;
-  line-height: 1.2;
-}
-
-.user-role-tag {
-  font-size: 0.7rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-  display: inline-block;
-  width: fit-content;
-  border: 1px solid transparent;
-}
-
-.user-role-tag.client {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--color-bone, #f5f4ef);
-  border-color: #3a3a4c;
-}
-
-.user-role-tag.professional {
-  background: rgba(255, 23, 68, 0.15);
-  color: var(--neon, #ff1744);
-  border-color: rgba(255, 23, 68, 0.4);
-}
-
-.user-role-tag.admin {
-  background: rgba(245, 244, 239, 0.15);
-  color: #ffffff;
-  border-color: var(--neon, #ff1744);
-  box-shadow: 0 0 8px rgba(255, 23, 68, 0.35);
-}
 
 /* Llista de navegació lateral */
-.sidebar-nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 1.2rem 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
 
-.nav-group-title {
-  font-size: 0.7rem;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  color: var(--color-bone-dim, #737168);
-  padding: 0.85rem 0.75rem 0.35rem 0.75rem;
-  margin-top: 0.35rem;
-  text-transform: uppercase;
-}
-
-.sidebar-nav a, .btn-sidebar-logout {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem 0.9rem;
-  border-radius: 8px;
-  color: var(--color-bone-muted, #bab8ae);
-  text-decoration: none;
-  font-size: 0.92rem;
-  font-weight: 800; /* Negreta per a tota la navegació */
-  letter-spacing: -0.01em;
-  transition: all 0.2s ease;
-  background: transparent;
-  border: 1px solid transparent;
-  width: 100%;
-  box-sizing: border-box;
-  text-align: left;
-  cursor: pointer;
-}
-
-.sidebar-nav a:hover, .btn-sidebar-logout:hover {
-  background: #15151e;
-  color: var(--color-bone, #f5f4ef);
-  border-color: #272736;
-  transform: translateX(4px);
-}
-
-.sidebar-nav a.active-nav-item {
-  background: rgba(255, 23, 68, 0.12);
-  color: var(--neon, #ff1744);
-  border-color: rgba(255, 23, 68, 0.35);
-  box-shadow: inset 3px 0 0 var(--neon, #ff1744);
-}
-
-.nav-cta-item {
-  background: rgba(255, 23, 68, 0.1) !important;
-  color: var(--neon, #ff1744) !important;
-  border: 1px dashed rgba(255, 23, 68, 0.45) !important;
-}
-
-.nav-cta-item:hover {
-  background: rgba(255, 23, 68, 0.22) !important;
-  box-shadow: 0 0 15px rgba(255, 23, 68, 0.35);
-}
-
-.admin-nav-item {
-  border: 1px solid #3a3a4c !important;
-  color: var(--color-bone, #f5f4ef) !important;
-}
-
-.admin-nav-item:hover {
-  border-color: var(--neon, #ff1744) !important;
-  color: var(--neon, #ff1744) !important;
-}
-
-.btn-sidebar-logout {
-  color: #ff5c5c !important;
-  margin-top: 0.6rem;
-  border-color: rgba(255, 92, 92, 0.2);
-}
-
-.btn-sidebar-logout:hover {
-  background: rgba(255, 92, 92, 0.12) !important;
-}
-
-.badge-mini-count {
-  margin-left: auto;
-  background: var(--neon, #ff1744);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 900;
-  padding: 0.15rem 0.45rem;
-  border-radius: 9999px;
-}
-
-.btn-hide-menu {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0.9rem;
-  margin-top: 1.5rem;
-  border-radius: 8px;
-  color: #cbd5e1;
-  background: #202737;
-  border: 1px dashed #3b4865;
-  font-size: 0.88rem;
-  font-weight: 800;
-  cursor: pointer;
-  width: 100%;
-  box-sizing: border-box;
-  text-align: left;
-  transition: all 0.2s ease;
-}
-
-.btn-hide-menu:hover {
-  background: rgba(255, 23, 68, 0.12);
-  border-color: var(--neon, #ff1744);
-  color: var(--neon, #ff1744);
-  transform: translateX(-3px);
-}
 
 /* Fons fosc per a mòbils */
-.sidebar-backdrop {
-  position: fixed;
-  top: 76px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.75);
-  z-index: 92;
-  backdrop-filter: blur(4px);
-  display: none;
-}
+
 
 /* Contingut principal */
 .content {
@@ -1042,17 +317,6 @@
   transition: padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (min-width: 1100px) {
-  .shell.sidebar-open .content {
-    padding-left: 300px;
-  }
-}
-
-@media (max-width: 1099px) {
-  .sidebar-backdrop {
-    display: block;
-  }
-}
 
 /* ========================================================
    BOTÓ I ICONA FLOTANT D'AVISOS BAIX A LA DRETA
@@ -1253,26 +517,14 @@
     padding: env(safe-area-inset-top, 0px) max(0.65rem, env(safe-area-inset-right, 0px)) 0 max(0.65rem, env(safe-area-inset-left, 0px));
   }
 
-  .topbar-left, .topbar-right {
+   .topbar-right {
     min-width: auto;
     gap: 0.35rem;
     flex: 0 0 auto;
     z-index: 10;
   }
 
-  .btn-menu-toggle {
-    padding: 0.4rem 0.55rem;
-    font-size: 0.75rem;
-    gap: 0.35rem;
-    border-radius: 7px;
-  }
-
-  .quick-profile-btn {
-    padding: 0.4rem 0.55rem;
-    font-size: 0.75rem;
-    gap: 0.35rem;
-    border-radius: 7px;
-  }
+  
 
   .lang-switcher-btn {
     padding: 0.35rem 0.45rem;
@@ -1287,13 +539,6 @@
   .lang-opt-btn {
     font-size: 0.72rem;
     padding: 0.1rem 0.18rem;
-  }
-
-  .profile-label {
-    max-width: 65px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .topbar-center-group {
@@ -1333,24 +578,10 @@
     padding-bottom: 2.5rem;
   }
 
-  .sidebar-left {
-    top: env(safe-area-inset-top, 0px);
-    height: calc(100vh - env(safe-area-inset-top, 0px));
-    width: min(300px, 86vw);
-    z-index: 1000;
-  }
+  
 
-  .sidebar-backdrop {
-    top: 0;
-    z-index: 999;
-  }
+  
 
-  .profile-dropdown-menu {
-    width: min(290px, calc(100vw - 1.5rem));
-    padding: 1.15rem 1rem;
-    top: calc(100% + 6px);
-    right: 0;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1359,48 +590,62 @@
     letter-spacing: 0.04em;
   }
 
-  .menu-label {
-    display: none;
-  }
-
-  /* En dispositius mòbils (com iPhone 16 - 393px), la capçalera manté la icona d'usuari compacta per no comprimir el logo central */
-  .profile-label {
-    display: none;
-  }
-
-  .profile-chevron {
-    display: none;
-  }
-
-  .quick-profile-btn {
-    padding: 0.42rem 0.55rem;
-    gap: 0;
-  }
+  
 
   .topbar-center-group {
     gap: 0;
   }
 }
 
-/* Ocultació estricta en tauletes o dispositius tàctils sense ratolí */
-@media (max-width: 991px), (hover: none) {
+/* Per sota de 992px els enllaços viuen al menú lateral i a la barra inferior */
+@media (max-width: 991px) {
   .topbar-links-inline {
     display: none !important;
   }
 }
 
-/* Ajust compacte per a pantalles de portàtil mitjanes en fer hover */
-@media (min-width: 992px) and (max-width: 1200px) {
-  .topbar:hover .topbar-links-inline,
-  .topbar-center-group:hover .topbar-links-inline {
+/* Portàtils mitjans: els enllaços queden en icona (el title en dona el nom)
+   per no xocar amb el selector d'idioma i el perfil */
+@media (min-width: 992px) and (max-width: 1279px) {
+  .topbar-links-inline {
     margin-left: 0.75rem;
-    gap: 0.4rem;
-  }
-  .top-nav-link {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.78rem;
     gap: 0.35rem;
   }
+  .top-nav-link {
+    padding: 0.5rem;
+  }
+  .top-nav-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Enllaç "Salta al contingut": invisible fins que rep el focus amb el teclat */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translate(-50%, -200%);
+  z-index: 2000;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--neon, #ff1744);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+.content:focus {
+  outline: none;
 }
 
 /* ============================================================== */
@@ -1850,3 +1095,202 @@ body.theme-app-dark .btn-confirm-accept {
   color: #ffffff !important;
 }
 
+/* A la versió web (fons clar) la barra inferior és fosca i opaca: el vidre
+   translúcid pensat per al tema fosc de /app es veia grisós sobre el fons clar */
+.shell:not(.theme-app-dark) .app-bottom-nav {
+  background: rgba(9, 9, 12, 0.94);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* Landing pública (/inici): bandes a tota l'amplada i capçalera del mateix blau que el hero */
+.shell.is-landing .content {
+  padding: 0 !important;
+  display: block;
+}
+
+.shell.is-landing .topbar {
+  background-color: #1f2435;
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+.shell.is-landing {
+  background: #fffcf0;
+}
+
+/* ============================================================== */
+/* CAPÇALERA (web i app): logo a l'esquerra, enllaços i, a la dreta, */
+/* idioma + instal·lar (web) o idioma + campana d'avisos (app).      */
+/* No hi ha menú lateral: l'app navega amb la barra inferior.        */
+/* ============================================================== */
+.shell .topbar-center-group {
+  position: static;
+  transform: none;
+  display: contents;
+}
+
+.shell .brand-title {
+  margin-right: 0;
+}
+
+.shell .topbar-links-inline {
+  margin-left: 0;
+}
+
+.shell .topbar-right {
+  margin-left: auto;
+}
+
+.btn-topbar-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 9999px;
+  border: 1px solid #d4002e;
+  background: #d4002e;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.btn-topbar-install:hover {
+  background: #b80028;
+  border-color: #b80028;
+}
+
+/* Tauletes: els enllaços es mostren en icona (abans s'amagaven fins a 991px) */
+@media (min-width: 769px) and (max-width: 991px) {
+  .shell .topbar-links-inline {
+    display: flex !important;
+  }
+  .shell .top-nav-link {
+    padding: 0.5rem;
+  }
+  .shell .top-nav-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* Mòbil: la barra inferior ja dona la navegació i l'accés a l'app */
+@media (max-width: 768px) {
+  .btn-topbar-install {
+    display: none;
+  }
+}
+
+/* App en mòbil: Professionals i Blog queden com a icones a la capçalera
+   (Inici, Mercat, Publicar, Feina i Perfil ja són a la barra inferior) */
+@media (max-width: 768px) {
+  .shell:not(.web-header) .topbar-links-inline {
+    display: flex !important;
+    gap: 0.1rem;
+    margin-left: 0.35rem;
+  }
+  .shell:not(.web-header) .top-nav-link {
+    padding: 0.45rem;
+  }
+  .shell:not(.web-header) .top-nav-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* Campana d'avisos de l'app (abans era al menú lateral i a la barra inferior) */
+.btn-topbar-avisos {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn-topbar-avisos:hover,
+.btn-topbar-avisos.active {
+  color: #ff1744;
+  border-color: rgba(255, 23, 68, 0.55);
+  background: rgba(255, 23, 68, 0.1);
+}
+
+.topbar-avisos-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #ff1744;
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #09090c;
+  animation: badgePop 0.35s ease-out;
+}
+
+@media (max-width: 768px) {
+  .btn-topbar-avisos {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Botó central «＋» de la barra inferior: l'acció principal de cada rol */
+.app-bottom-nav.amb-publicar .bottom-nav-item {
+  max-width: 92px;
+}
+
+.bottom-nav-publicar .publicar-icon {
+  width: 50px;
+  height: 50px;
+  margin-top: -14px;
+  background: linear-gradient(145deg, #ff2d55 0%, #d4002e 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(212, 0, 46, 0.55);
+}
+
+.bottom-nav-item.bottom-nav-publicar:hover .publicar-icon,
+.bottom-nav-item.bottom-nav-publicar.active-bottom-tab .publicar-icon {
+  background: linear-gradient(145deg, #ff4d6d 0%, #e0002f 100%);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.04);
+  animation: none;
+}
+
+.bottom-nav-item.bottom-nav-publicar.active-bottom-tab .publicar-icon svg {
+  filter: none;
+}
+
+@media (max-width: 480px) {
+  .bottom-nav-publicar .publicar-icon {
+    width: 46px;
+    height: 46px;
+    margin-top: -12px;
+  }
+  .bottom-nav-publicar .publicar-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+}

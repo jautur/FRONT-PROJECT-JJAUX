@@ -42,20 +42,9 @@ export class AppComponent implements OnInit, OnDestroy {
   /** Indica si la pàgina ha fet scroll avall */
   isScrolled = false;
 
-  /** Estat del menú lateral esquerre */
-  menuObert = false;
-
-  /** Registra si l'usuari ha ocultat voluntàriament el menú */
-  menuOcultatPerUsuari = false;
-
-  /** Estat anterior de scroll per obrir el menú només a la transició inicial */
-  private wasScrolled = false;
-
   /** Indica si estem a la pàgina principal d'inici */
   isHomePage = true;
 
-  /** Estat del desplegable de vista prèvia de perfil */
-  perfilDropdownObert = false;
 
   /** Estat de connexió a la xarxa */
   isOffline = false;
@@ -67,13 +56,6 @@ export class AppComponent implements OnInit, OnDestroy {
     if (shouldBeScrolled !== this.isScrolled) {
       this.ngZone.run(() => {
         this.isScrolled = shouldBeScrolled;
-        if (shouldBeScrolled) {
-          this.wasScrolled = true;
-        } else {
-          this.menuObert = false;
-          this.menuOcultatPerUsuari = false;
-          this.wasScrolled = false;
-        }
       });
     }
   };
@@ -81,8 +63,19 @@ export class AppComponent implements OnInit, OnDestroy {
   /** Controla la visibilitat de la barra de navegació inferior de l'aplicació (/app) */
   showBottomNav = false;
 
+  /** Pantalla estreta (mòbil): també a la versió web es mostra la barra inferior */
+  isNarrow = typeof window !== 'undefined' && window.innerWidth <= 768;
+
+  /** La barra inferior es veu a l'entorn /app i, a la web, en pantalles de mòbil */
+  get mostrarBarraInferior(): boolean {
+    return this.showBottomNav || this.isNarrow;
+  }
+
   /** Indica si la sessió de l'usuari està en mode aplicació interactiva */
   isAppMode = false;
+
+  /** Portada pública de la web (/inici): el contingut ocupa tota l'amplada */
+  isLanding = false;
 
   /** Indica si la ruta actual és la secció /app */
   isAppPage = false;
@@ -104,11 +97,11 @@ export class AppComponent implements OnInit, OnDestroy {
   ) {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        this.perfilDropdownObert = false;
         const url = event.urlAfterRedirects || '';
         this.isHomePage = (url === '/' || url === '' || url.startsWith('/?') || url === '/inici' || url.startsWith('/inici?') || url.startsWith('/inici#')) && url.includes('landing=true');
         this.isAvisosPage = url.startsWith('/avisos') || url.startsWith('/app/avisos');
         this.isAppPage = url.startsWith('/app');
+        this.isLanding = url.split(/[?#]/)[0] === '/inici';
 
         // Detecció d'entorn: Versió Web (/inici) vs Versió App (/app i PWA)
         if (url.startsWith('/app') || this.pwaService.isStandalone() || this.pwaService.checkIfStandalone()) {
@@ -131,10 +124,7 @@ export class AppComponent implements OnInit, OnDestroy {
         if (!this.isHomePage) {
           // A les pàgines secundàries la barra superior està disponible directament
           this.isScrolled = true;
-          this.wasScrolled = true;
-          this.menuObert = false;
         } else {
-          this.menuOcultatPerUsuari = false;
           this.checkScroll();
         }
       }
@@ -201,21 +191,10 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
-  /**
-   * Determina si la pantalla actual correspon a un dispositiu mòbil o tauleta.
-   */
-  isMobile(): boolean {
-    return typeof window !== 'undefined' && window.innerWidth < 1100;
-  }
-
-  /**
-   * Gestiona el canvi de mida de finestra per evitar que el menú quedi desplegat en mòbil.
-   */
+  /** Recalcula si la pantalla és de mòbil (barra inferior també a la web) */
   @HostListener('window:resize', [])
   onWindowResize(): void {
-    if (this.isMobile() && !this.menuOcultatPerUsuari && this.isHomePage) {
-      this.menuObert = false;
-    }
+    this.isNarrow = window.innerWidth <= 768;
   }
 
   /**
@@ -230,34 +209,7 @@ export class AppComponent implements OnInit, OnDestroy {
     }
 
     const scrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-    if (scrollY > 70) {
-      this.isScrolled = true;
-      this.wasScrolled = true;
-    } else {
-      this.isScrolled = false;
-      this.menuObert = false;
-      this.menuOcultatPerUsuari = false;
-      this.wasScrolled = false;
-    }
-  }
-
-  /**
-   * Obre o tanca manualment el menú lateral esquerre.
-   */
-  toggleMenu(): void {
-    this.menuObert = !this.menuObert;
-    this.menuOcultatPerUsuari = !this.menuObert;
-    if (this.menuObert) {
-      this.perfilDropdownObert = false;
-    }
-  }
-
-  /**
-   * Tanca / oculta el menú lateral esquerre.
-   */
-  tancarMenu(): void {
-    this.menuObert = false;
-    this.menuOcultatPerUsuari = true;
+    this.isScrolled = scrollY > 70;
   }
 
   /**
@@ -268,47 +220,6 @@ export class AppComponent implements OnInit, OnDestroy {
       event.stopPropagation();
     }
     this.translationService.setLanguage(lang);
-  }
-
-  /**
-   * Obre o tanca la vista prèvia desplegable de perfil.
-   */
-  togglePerfilDropdown(event?: Event): void {
-    if (event) {
-      event.stopPropagation();
-    }
-    this.perfilDropdownObert = !this.perfilDropdownObert;
-    if (this.perfilDropdownObert) {
-      this.menuObert = false;
-    }
-  }
-
-  /**
-   * Tanca la vista prèvia de perfil.
-   */
-  tancarPerfilDropdown(): void {
-    this.perfilDropdownObert = false;
-  }
-
-  /**
-   * Tanca el menú de perfil si es fa clic fora d'ell.
-   */
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    const target = event.target as HTMLElement;
-    if (!target.closest('.profile-dropdown-container')) {
-      this.perfilDropdownObert = false;
-    }
-  }
-
-  /**
-   * Tanca el modal de perfil si es prem la tecla Escape.
-   */
-  @HostListener('document:keydown.escape', [])
-  onEscapePress(): void {
-    if (this.perfilDropdownObert) {
-      this.perfilDropdownObert = false;
-    }
   }
 
   isClient(): boolean {
@@ -347,66 +258,6 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Navega directament a la versió App mòbil (/app) i actualitza l'estat d'entorn.
-   */
-  anarAVersioApp(event?: Event): void {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    this.tancarMenu();
-    this.isAppMode = true;
-    this.isAppPage = true;
-    this.showBottomNav = true;
-    this.actualitzarTemaApp();
-
-    if (typeof window !== 'undefined') {
-      try {
-        sessionStorage.setItem('avisa_app_mode', 'true');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } catch {}
-    }
-
-    const currentUrl = this.router.url || '';
-    let target = '/app';
-    if (currentUrl && !currentUrl.startsWith('/app') && currentUrl !== '/' && currentUrl !== '/inici' && !currentUrl.startsWith('/inici?')) {
-      target = `/app${currentUrl.startsWith('/') ? '' : '/'}${currentUrl}`;
-    }
-    this.router.navigateByUrl(target);
-  }
-
-  /**
-   * Navega directament a la versió Web estàndard (/inici) i restableix l'estat d'entorn.
-   */
-  anarAVersioWeb(event?: Event): void {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    this.tancarMenu();
-    this.isAppMode = false;
-    this.isAppPage = false;
-    this.showBottomNav = false;
-    this.actualitzarTemaApp();
-
-    if (typeof window !== 'undefined') {
-      try {
-        sessionStorage.removeItem('avisa_app_mode');
-        localStorage.removeItem('avisa_app_mode');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } catch {}
-    }
-
-    const currentUrl = this.router.url || '';
-    let target = '/inici';
-    if (currentUrl.startsWith('/app/')) {
-      const stripped = currentUrl.replace('/app/', '/');
-      target = stripped === '/inici' ? '/inici' : stripped;
-    }
-    this.router.navigateByUrl(target);
-  }
-
-  /**
    * Retorna la ruta adaptada segons l'entorn de navegació actiu:
    * - A l'entorn App mòbil (/app o rutes amb prefix /app/...), es manté el context /app.
    * - A l'entorn Web (/inici, /tasques-ofertes, etc.), s'utilitzen les rutes web estàndard.
@@ -426,19 +277,37 @@ export class AppComponent implements OnInit, OnDestroy {
     return targetPath.startsWith('/') ? `/app${targetPath}` : `/app/${targetPath}`;
   }
 
-  /**
-   * Determina si la pestanya 'TASQUES' està activa (/tasques-ofertes o gestió de tasques).
-   */
+  /** Pestanya «Mercat»: tauler públic de tasques i ofertes i el detall d'una tasca */
   isTasquesActive(): boolean {
     const url = this.router.url || '';
-    return url.startsWith('/app/tasques-ofertes') ||
-           url.startsWith('/tasques-ofertes') ||
-           url.startsWith('/app/client/les-meves-tasques') ||
-           url.startsWith('/client/les-meves-tasques') ||
-           url.startsWith('/app/professional/les-meves-ofertes') ||
-           url.startsWith('/professional/les-meves-ofertes') ||
-           url.startsWith('/app/tasca-detall') ||
-           url.startsWith('/tasca-detall');
+    return /^(\/app)?\/(tasques-ofertes|tasca-detall)/.test(url);
+  }
+
+  /** Amb sessió, la barra inferior és la navegació completa de l'app (substitueix el menú lateral) */
+  get barraAmbSessio(): boolean {
+    return this.esEntornApp && this.authService.isLoggedIn();
+  }
+
+  /** Botó central «＋»: l'acció principal de cada rol */
+  get rutaPublicar(): string | null {
+    if (this.isClient()) return this.getNavUrl('/client/crear-tasca');
+    if (this.isProfessional()) return this.getNavUrl('/professional/crear-oferta');
+    return null;
+  }
+
+  /** Pestanya «Feina»: la gestió pròpia de cada rol */
+  get rutaFeina(): string {
+    if (this.isAdmin()) return this.getNavUrl('/admin/panell');
+    if (this.isProfessional()) return this.getNavUrl('/professional/les-meves-ofertes');
+    return this.getNavUrl('/client/les-meves-tasques');
+  }
+
+  isPublicarActive(): boolean {
+    return /\/(client\/crear-tasca|professional\/crear-oferta)/.test(this.router.url || '');
+  }
+
+  isFeinaActive(): boolean {
+    return /\/(client\/les-meves-tasques|professional\/les-meves-ofertes|admin\/panell)/.test(this.router.url || '');
   }
 
   /**
@@ -484,16 +353,21 @@ export class AppComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Entorn app (/app o PWA instal·lada): té menú lateral; la web només mostra l'aparador */
+  get esEntornApp(): boolean {
+    return this.isAppPage || this.isAppMode;
+  }
+
   /**
-   * Determina si s'ha de mostrar el botó superior d'usuari/perfil a la capçalera.
-   * A la secció /app i a l'entorn de l'aplicació interactiva (on ja hi ha la barra de navegació
-   * inferior amb accés directe a PERFIL), el botó superior d'usuari s'elimina.
+   * Botó «Instal·la l'app» de la capçalera web: obre el diàleg natiu d'instal·lació
+   * o, si el navegador no en té (iOS Safari), la guia d'instal·lació.
    */
-  get showTopProfileBtn(): boolean {
-    if (this.showBottomNav) {
-      return false;
+  async instalarApp(): Promise<void> {
+    if (this.pwaService.canInstall()) {
+      await this.pwaService.promptInstall();
+    } else {
+      this.pwaService.openInstallGuide();
     }
-    return !this.isHomePage;
   }
 
   /**
