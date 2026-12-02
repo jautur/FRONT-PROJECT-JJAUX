@@ -552,7 +552,7 @@
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: #ff1744;
+    color: #c4002b;
     margin-bottom: 0.6rem;
   }
 
@@ -649,7 +649,7 @@
     font-size: 0.72rem;
     font-weight: 900;
     letter-spacing: 0.12em;
-    color: #ff1744;
+    color: #ff6b82;
     background: rgba(255, 23, 68, 0.14);
     border: 1px solid rgba(255, 23, 68, 0.35);
     padding: 0.25rem 0.65rem;
@@ -701,7 +701,7 @@
   }
 
   .btn-sync-action {
-    background: #ff1744;
+    background: #d5002e;
     color: #ffffff;
     border: 1px solid #ff1744;
     padding: 0.8rem 1.6rem;
@@ -742,7 +742,7 @@
 
   .btn-sync-pwa {
     background: rgba(255, 23, 68, 0.12);
-    color: #ff5252;
+    color: #ff6b82;
     border: 1px solid rgba(255, 23, 68, 0.4);
     padding: 0.8rem 1.5rem;
     border-radius: 8px;
@@ -808,7 +808,7 @@
 
   .pro-badge {
     background: rgba(255, 23, 68, 0.12);
-    color: #ff1744;
+    color: #c4002b;
     border: 1px solid rgba(255, 23, 68, 0.35);
   }
 
@@ -873,7 +873,7 @@
   }
 
   .pro-btn {
-    background: #ff1744;
+    background: #d5002e;
   }
 
   .pro-btn:hover {
@@ -898,7 +898,7 @@
     border-radius: 8px;
     background: #f1ede4;
     border: 1px solid #dfd8cc;
-    color: #ff1744;
+    color: #c4002b;
     font-weight: 700;
     font-size: 0.88rem;
     text-decoration: none;
@@ -932,7 +932,7 @@
     align-items: center;
     gap: 0.4rem;
     background: #ffffff;
-    color: #ff1744;
+    color: #c4002b;
     border: 2px solid #ff1744;
     padding: 0.6rem 1.2rem;
     border-radius: 9999px;
@@ -1018,7 +1018,7 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 0.78rem;
-    color: #8c897f;
+    color: #6b685c;
     font-weight: 700;
     margin-bottom: 0.6rem;
   }
@@ -1042,7 +1042,7 @@
   .btn-read-article {
     background: transparent;
     border: none;
-    color: #ff1744;
+    color: #c4002b;
     font-weight: 900;
     font-size: 0.88rem;
     display: inline-flex;
@@ -1173,7 +1173,7 @@
   }
 
   .footer-badge {
-    background: #ff1744;
+    background: #d5002e;
     color: #ffffff;
     font-weight: 900;
     font-size: 0.85rem;
@@ -1192,7 +1192,7 @@
   .footer-desc {
     font-size: 0.88rem;
     line-height: 1.6;
-    color: #8c897f;
+    color: #a8a59a;
     margin: 0 0 1.2rem;
   }
 
@@ -1228,7 +1228,7 @@
   .footer-col li span,
   .footer-col li a {
     font-size: 0.88rem;
-    color: #8c897f;
+    color: #a8a59a;
     text-decoration: none;
     transition: color 0.2s ease;
   }
@@ -1246,7 +1246,7 @@
   .footer-bottom p {
     margin: 0;
     font-size: 0.82rem;
-    color: #8a8778;
+    color: #a8a59a;
   }
 
   .footer-bottom {
@@ -1266,7 +1266,7 @@
     font-size: 0.72rem;
     font-weight: 500;
     letter-spacing: 0.04em;
-    color: #8a8778;
+    color: #a8a59a;
     text-decoration: none;
     opacity: 0.85;
     transition: opacity 0.2s ease, color 0.2s ease;
@@ -2586,7 +2586,7 @@
   }
 
   .lp-band .lp-mono {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.95);
   }
 
   .lp-band-text {
