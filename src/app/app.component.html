@@ -1,4 +1,4 @@
-<div class="shell" [class.theme-app-dark]="isAppPage || isAppMode" [class.has-solid-header]="isScrolled" [class.sidebar-open]="menuObert && isScrolled" [class.not-home-page]="!isHomePage" [class.has-bottom-nav]="mostrarBarraInferior">
+<div class="shell" [class.theme-app-dark]="isAppPage || isAppMode" [class.has-solid-header]="isScrolled" [class.sidebar-open]="menuObert && isScrolled" [class.not-home-page]="!isHomePage" [class.has-bottom-nav]="mostrarBarraInferior" [class.is-landing]="isLanding">
   <!-- Enllaç per saltar directament al contingut (navegació amb teclat) -->
   <a class="skip-link" href="#contingut-principal">{{ 'NAV.SALTA_CONTINGUT' | translate }}</a>
 
@@ -225,48 +225,11 @@
   <!-- MENÚ LATERAL A L'ESQUERRA -->
   <aside class="sidebar-left" [class.open]="menuObert">
     <div class="sidebar-header">
-      <!-- A la versió web: enllaç per accedir a la versió /app -->
-      <a
-        *ngIf="!isAppPage"
-        (click)="anarAVersioApp($event)"
-        class="sidebar-brand sidebar-brand-link"
-        title="Accedir a la versió App (/app)"
-        aria-label="Accedir a la versió App"
-        role="button"
-        tabindex="0"
-      >
+      <!-- Marca sense enllaç: la web i l'app són entorns separats i no es pot passar d'un a l'altre amb un botó -->
+      <span class="sidebar-brand">
         <span class="brand-badge">AV</span>
         <span class="brand-text">AVISA</span>
-        <span class="brand-switch-badge">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-            <line x1="12" y1="18" x2="12.01" y2="18"></line>
-          </svg>
-          /app
-        </span>
-      </a>
-
-      <!-- A la versió /app: enllaç per accedir a la versió web -->
-      <a
-        *ngIf="isAppPage"
-        (click)="anarAVersioWeb($event)"
-        class="sidebar-brand sidebar-brand-link"
-        title="Accedir a la versió Web"
-        aria-label="Accedir a la versió Web"
-        role="button"
-        tabindex="0"
-      >
-        <span class="brand-badge brand-badge-web">AV</span>
-        <span class="brand-text">AVISA</span>
-        <span class="brand-switch-badge">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          Web
-        </span>
-      </a>
+      </span>
       <button type="button" class="btn-close-sidebar" (click)="tancarMenu()" [title]="'NAV.OCULTAR_MENU' | translate" [attr.aria-label]="'NAV.OCULTAR_MENU' | translate">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>

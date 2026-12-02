@@ -74,6 +74,24 @@ export class MainComponent implements OnInit, OnDestroy {
     return path;
   }
 
+  /**
+   * Botó principal de la landing: instal·la la PWA si el navegador ho permet;
+   * si no (iOS Safari, escriptori sense suport), mostra la guia d'instal·lació.
+   * No porta a /app: la web i l'app són entorns separats.
+   */
+  async instalarApp(): Promise<void> {
+    if (this.pwaService.canInstall()) {
+      await this.pwaService.promptInstall();
+    } else {
+      this.pwaService.openInstallGuide();
+    }
+  }
+
+  /** Baixa fins a la secció «Com funciona» de la landing */
+  anarAComFunciona(): void {
+    document.getElementById('com-funciona')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   /** Determina si s'ha de mostrar la portada inicial immersiva (fullscreen-cover) amb el lliscador */
   get showFullscreenCover(): boolean {
     const url = this.router.url || '';
@@ -520,6 +538,11 @@ export class MainComponent implements OnInit, OnDestroy {
   }
 
   private requireLogin(actionDesc: string, returnUrl: string = '/'): boolean {
+    // A la web no es fan accions: es continua a l'app, a la mateixa pantalla d'acció
+    if (!this.router.url.startsWith('/app')) {
+      this.router.navigateByUrl(returnUrl === '/' ? '/app' : `/app${returnUrl}`);
+      return false;
+    }
     if (!this.authService.isLoggedIn()) {
       this.noticeMessage = `Has d'iniciar sessió per ${actionDesc}. Redirigint al formulari de login...`;
       setTimeout(() => {

@@ -92,6 +92,9 @@ export class AppComponent implements OnInit, OnDestroy {
   /** Indica si la sessió de l'usuari està en mode aplicació interactiva */
   isAppMode = false;
 
+  /** Portada pública de la web (/inici): el contingut ocupa tota l'amplada */
+  isLanding = false;
+
   /** Indica si la ruta actual és la secció /app */
   isAppPage = false;
 
@@ -117,6 +120,7 @@ export class AppComponent implements OnInit, OnDestroy {
         this.isHomePage = (url === '/' || url === '' || url.startsWith('/?') || url === '/inici' || url.startsWith('/inici?') || url.startsWith('/inici#')) && url.includes('landing=true');
         this.isAvisosPage = url.startsWith('/avisos') || url.startsWith('/app/avisos');
         this.isAppPage = url.startsWith('/app');
+        this.isLanding = url.split(/[?#]/)[0] === '/inici';
 
         // Detecció d'entorn: Versió Web (/inici) vs Versió App (/app i PWA)
         if (url.startsWith('/app') || this.pwaService.isStandalone() || this.pwaService.checkIfStandalone()) {
@@ -355,66 +359,6 @@ export class AppComponent implements OnInit, OnDestroy {
     this.authService.logout();
     this.avisosPendents = 0;
     this.router.navigate(['/login'], { queryParams: { message: 'Sessió tancada correctament.' } });
-  }
-
-  /**
-   * Navega directament a la versió App mòbil (/app) i actualitza l'estat d'entorn.
-   */
-  anarAVersioApp(event?: Event): void {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    this.tancarMenu();
-    this.isAppMode = true;
-    this.isAppPage = true;
-    this.showBottomNav = true;
-    this.actualitzarTemaApp();
-
-    if (typeof window !== 'undefined') {
-      try {
-        sessionStorage.setItem('avisa_app_mode', 'true');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } catch {}
-    }
-
-    const currentUrl = this.router.url || '';
-    let target = '/app';
-    if (currentUrl && !currentUrl.startsWith('/app') && currentUrl !== '/' && currentUrl !== '/inici' && !currentUrl.startsWith('/inici?')) {
-      target = `/app${currentUrl.startsWith('/') ? '' : '/'}${currentUrl}`;
-    }
-    this.router.navigateByUrl(target);
-  }
-
-  /**
-   * Navega directament a la versió Web estàndard (/inici) i restableix l'estat d'entorn.
-   */
-  anarAVersioWeb(event?: Event): void {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    this.tancarMenu();
-    this.isAppMode = false;
-    this.isAppPage = false;
-    this.showBottomNav = false;
-    this.actualitzarTemaApp();
-
-    if (typeof window !== 'undefined') {
-      try {
-        sessionStorage.removeItem('avisa_app_mode');
-        localStorage.removeItem('avisa_app_mode');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } catch {}
-    }
-
-    const currentUrl = this.router.url || '';
-    let target = '/inici';
-    if (currentUrl.startsWith('/app/')) {
-      const stripped = currentUrl.replace('/app/', '/');
-      target = stripped === '/inici' ? '/inici' : stripped;
-    }
-    this.router.navigateByUrl(target);
   }
 
   /**

@@ -592,6 +592,11 @@ export class TasquesOfertesComponent implements OnInit {
   }
 
   private requireLogin(actionDesc: string, returnUrl: string = '/tasques-ofertes'): boolean {
+    // A la web no es fan accions: es continua a l'app, a la mateixa pantalla d'acció
+    if (!this.router.url.startsWith('/app')) {
+      this.router.navigateByUrl(returnUrl === '/' ? '/app' : `/app${returnUrl}`);
+      return false;
+    }
     if (!this.authService.isLoggedIn()) {
       this.noticeMessage = `Has d'iniciar sessió per ${actionDesc}. Redirigint...`;
       setTimeout(() => {
@@ -708,6 +713,7 @@ export class TasquesOfertesComponent implements OnInit {
   }
 
   async onDeleteOferta(offerId: string): Promise<void> {
+    if (!this.requireLogin('retirar una oferta')) return;
     const confirmacio = await this.confirmService.confirm({
       title: 'TREBALL.RETIRE_OFFER_TITLE',
       message: 'TREBALL.RETIRE_OFFER_MSG',
