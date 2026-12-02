@@ -667,8 +667,7 @@ export class MainComponent implements OnInit, OnDestroy {
    * Tanca la sessió actual des del tauler d'inici i redirigeix al login
    */
   onLogout(): void {
-    this.authService.logout();
-    this.router.navigate(['/login'], { queryParams: { message: 'Sessió tancada correctament.' } });
+    void this.authService.tancarSessio();
   }
 }
 

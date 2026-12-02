@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
@@ -46,7 +46,8 @@ export class LoginComponent implements OnInit {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router,
-    private readonly route: ActivatedRoute
+    private readonly route: ActivatedRoute,
+    private readonly location: Location
   ) {}
 
   ngOnInit(): void {
@@ -112,7 +113,8 @@ export class LoginComponent implements OnInit {
           this.mostrarAvisNoVerificat = true;
         } else {
           const target = (this.isAppPage && (this.returnUrl === '/' || this.returnUrl === '/inici')) ? '/app' : this.returnUrl;
-          this.router.navigateByUrl(target);
+          // Càrrega completa: el perfil nou arrenca sense res de la sessió anterior en memòria
+          window.location.assign(this.location.prepareExternalUrl(target));
         }
       },
       error: (err) => {
