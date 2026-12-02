@@ -26,10 +26,12 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe';
  * 4. Secció editorial / Blog amb articles tècnics i consells pràctics del sector local.
  * 5. Crida a l'acció tant per a clients particulars com per a professionals autònoms.
  */
+import { LangPickerComponent } from '../../shared/components/lang-picker/lang-picker.component';
+
 @Component({
   selector: 'app-main',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [CommonModule, RouterLink, TranslatePipe, LangPickerComponent],
   templateUrl: './main.component.html',
   styleUrl: './main.component.css'
 })
@@ -353,6 +355,77 @@ export class MainComponent implements OnInit, OnDestroy {
   /** Retorna la vista prèvia d'ofertes (desactivada en favor del tauler net) */
   get previewOffers() {
     return [];
+  }
+
+  /**
+   * Accions ràpides de l'inici de l'app segons el rol.
+   * La primera és l'acció principal i es destaca.
+   */
+  get accionsRapides(): { titol: string; desc: string; icon: string; ruta: string; query?: Record<string, string> }[] {
+    const u = (p: string) => this.getNavUrl(p);
+    if (!this.authService.isLoggedIn()) {
+      return [
+        { titol: 'HOME.ACC_ENTRAR', desc: 'HOME.ACC_ENTRAR_DESC', icon: 'entrar', ruta: u('/login') },
+        { titol: 'HOME.ACC_COMPTE_CLIENT', desc: 'HOME.ACC_COMPTE_CLIENT_DESC', icon: 'usuari', ruta: u('/registre'), query: { rol: 'CLIENT' } },
+        { titol: 'HOME.ACC_COMPTE_PRO', desc: 'HOME.ACC_COMPTE_PRO_DESC', icon: 'eina', ruta: u('/registre'), query: { rol: 'PROFESSIONAL' } },
+        { titol: 'HOME.ACC_EXPLORAR', desc: 'HOME.ACC_EXPLORAR_DESC', icon: 'cerca', ruta: u('/tasques-ofertes') }
+      ];
+    }
+    if (this.authService.isAdmin()) {
+      return [
+        { titol: 'HOME.ACC_PANELL', desc: 'HOME.ACC_PANELL_DESC', icon: 'escut', ruta: u('/admin/panell') },
+        { titol: 'HOME.ACC_EXPLORAR', desc: 'HOME.ACC_EXPLORAR_DESC', icon: 'cerca', ruta: u('/tasques-ofertes') },
+        { titol: 'HOME.ACC_AVISOS', desc: 'HOME.ACC_AVISOS_DESC', icon: 'campana', ruta: u('/avisos') },
+        { titol: 'HOME.ACC_PERFIL', desc: 'HOME.ACC_PERFIL_DESC', icon: 'usuari', ruta: u('/perfil') }
+      ];
+    }
+    if (this.authService.isProfessional()) {
+      return [
+        { titol: 'HOME.ACC_NOVA_OFERTA', desc: 'HOME.ACC_NOVA_OFERTA_DESC', icon: 'plus', ruta: u('/professional/crear-oferta') },
+        { titol: 'HOME.ACC_FEINA', desc: 'HOME.ACC_FEINA_DESC', icon: 'cerca', ruta: u('/tasques-ofertes'), query: { tipus: 'incidencies' } },
+        { titol: 'HOME.ACC_PRESSUPOSTOS', desc: 'HOME.ACC_PRESSUPOSTOS_DESC', icon: 'maleta', ruta: u('/professional/les-meves-ofertes') },
+        { titol: 'HOME.ACC_AVISOS', desc: 'HOME.ACC_AVISOS_DESC', icon: 'campana', ruta: u('/avisos') }
+      ];
+    }
+    return [
+      { titol: 'HOME.ACC_PUBLICAR', desc: 'HOME.ACC_PUBLICAR_DESC', icon: 'plus', ruta: u('/client/crear-tasca') },
+      { titol: 'HOME.ACC_TASQUES', desc: 'HOME.ACC_TASQUES_DESC', icon: 'llista', ruta: u('/client/les-meves-tasques') },
+      { titol: 'HOME.ACC_OFERTES', desc: 'HOME.ACC_OFERTES_DESC', icon: 'maleta', ruta: u('/tasques-ofertes'), query: { tipus: 'ofertes' } },
+      { titol: 'HOME.ACC_AVISOS', desc: 'HOME.ACC_AVISOS_DESC', icon: 'campana', ruta: u('/avisos') }
+    ];
+  }
+
+  /**
+   * Novetats del mercat per a l'inici de l'app: el client veu ofertes de
+   * professionals; la resta, els avisos oberts més recents.
+   */
+  get novetatsMercat(): { titol: string; tipus: string; items: { titol: string; categoria: string; preu: string; ruta: string | any[]; query?: Record<string, string> }[] } {
+    if (this.authService.isLoggedIn() && this.authService.isClient()) {
+      const items = this.offers
+        .filter((o) => (o.status || '').toLowerCase() !== 'rebutjada')
+        .slice(0, 3)
+        .map((o) => ({
+          titol: this.getOfertaTitol(o),
+          categoria: o.category,
+          preu: o.price || '',
+          ruta: this.getNavUrl('/tasques-ofertes'),
+          query: { tipus: 'ofertes' }
+        }));
+      return { titol: 'HOME.NOVETATS_OFERTES', tipus: 'ofertes', items };
+    }
+    const data = new Map<string, string>(
+      (this.dashboard?.incidencies ?? []).map((i: any) => [i.id, i.createdAt || ''])
+    );
+    const items = [...this.tasks]
+      .sort((a, b) => (data.get(b.id) || '').localeCompare(data.get(a.id) || ''))
+      .slice(0, 3)
+      .map((t) => ({
+        titol: t.title,
+        categoria: t.category,
+        preu: t.budget || '',
+        ruta: [this.getNavUrl('/tasca-detall'), t.id]
+      }));
+    return { titol: 'HOME.NOVETATS_AVISOS', tipus: 'incidencies', items };
   }
 
   /** Retorna el nom de l'usuari connectat per a la salutació */

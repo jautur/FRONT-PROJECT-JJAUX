@@ -104,9 +104,10 @@
 
   <!-- CONTINGUT PRINCIPAL DE LA PLATAFORMA (VISUALITZAT EN FER SCROLL) -->
   <div class="dashboard-body">
-    <!-- A l'app: salutació i accés al tauler (a la web ho substitueix la landing) -->
+    <!-- ============================================================== -->
+    <!-- INICI DE L'APP: salutació, accions ràpides i novetats           -->
+    <!-- ============================================================== -->
     <ng-container *ngIf="isAppPage">
-    <!-- MISSATGE DE BENVINGUDA SENZILL -->
     <header class="welcome-simple" aria-label="Salutació">
       <h1 class="welcome-simple-title">
         <ng-container *ngIf="authService.isLoggedIn(); else guestWelcomeTitle">
@@ -121,50 +122,36 @@
       </p>
     </header>
 
-    <div class="dashboard-header-bar">
-      <div>
-        <span class="eyebrow-tag">{{ 'HOME.PLATAFORMA_AVISA' | translate }}</span>
-        <h2 class="dashboard-title">
-          <a
-            [routerLink]="getNavUrl('/tasques-ofertes')"
-            class="dashboard-title-link"
-            [title]="'NAV.TASQUES_OFERTES' | translate"
-          >
-            {{ 'HOME.DASHBOARD_TITLE' | translate }}
-            <svg class="dashboard-title-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path>
-            </svg>
-          </a>
-        </h2>
-      </div>
-      <div class="dashboard-header-actions">
-        <button
-          *ngIf="authService.isLoggedIn() && authService.isClient()"
-          type="button"
-          class="btn-create-task"
-          (click)="onNovaTasca()"
-        >
-          {{ 'TASQUES_OFERTES.BTN_NOVA_INCIDENCIA' | translate }}
-        </button>
-        <button
-          *ngIf="authService.isLoggedIn() && authService.isProfessional()"
-          type="button"
-          class="btn-create-offer-dash"
-          (click)="onNovaOferta()"
-        >
-          {{ 'TASQUES_OFERTES.BTN_NOVA_OFERTA' | translate }}
-        </button>
-        <a
-          *ngIf="!authService.isLoggedIn()"
-          [routerLink]="getNavUrl('/tasques-ofertes')"
-          class="btn-create-task"
-        >
-          {{ 'HOME.PUBLICAR_BTN' | translate }}
-        </a>
-      </div>
-    </div>
-
+    <!-- Accions ràpides segons el rol: la primera és l'acció principal -->
+    <nav class="app-accions" [attr.aria-label]="'HOME.ACCIONS_RAPIDES' | translate">
+      <a
+        *ngFor="let a of accionsRapides; let first = first"
+        class="app-accio"
+        [class.app-accio-principal]="first"
+        [routerLink]="a.ruta"
+        [queryParams]="a.query || null"
+      >
+        <span class="app-accio-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ng-container [ngSwitch]="a.icon">
+              <g *ngSwitchCase="'plus'"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></g>
+              <g *ngSwitchCase="'llista'"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><path d="m9 14 2 2 4-4"></path></g>
+              <g *ngSwitchCase="'cerca'"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></g>
+              <g *ngSwitchCase="'maleta'"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></g>
+              <g *ngSwitchCase="'campana'"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></g>
+              <g *ngSwitchCase="'escut'"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></g>
+              <g *ngSwitchCase="'usuari'"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></g>
+              <g *ngSwitchCase="'entrar'"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></g>
+              <g *ngSwitchCase="'eina'"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></g>
+            </ng-container>
+          </svg>
+        </span>
+        <span class="app-accio-text">
+          <strong>{{ a.titol | translate }}</strong>
+          <small>{{ a.desc | translate }}</small>
+        </span>
+      </a>
+    </nav>
     </ng-container>
 
     <div *ngIf="noticeMessage" class="notice-banner">
@@ -178,6 +165,26 @@
     </div>
 
 
+
+    <!-- Novetats del mercat: el que a cada rol li interessa veure primer -->
+    <section class="app-novetats" *ngIf="isAppPage && novetatsMercat.items.length > 0">
+      <div class="app-novetats-head">
+        <h2>{{ novetatsMercat.titol | translate }}</h2>
+        <a [routerLink]="getNavUrl('/tasques-ofertes')" [queryParams]="{ tipus: novetatsMercat.tipus }">
+          {{ 'HOME.VEURE_TOT' | translate }} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul class="app-novetats-list">
+        <li *ngFor="let n of novetatsMercat.items">
+          <a class="app-novetat" [routerLink]="n.ruta" [queryParams]="n.query || null">
+            <span class="app-novetat-cat">{{ ('CATEGORIES.' + n.categoria) | translate }}</span>
+            <span class="app-novetat-titol">{{ n.titol }}</span>
+            <span class="app-novetat-preu" *ngIf="n.preu">{{ n.preu }}</span>
+            <svg class="app-novetat-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
 
     <!-- ============================================================== -->
     <!-- PROFESSIONALS DE CONFIANÇA RECOMANATS                           -->
@@ -233,6 +240,18 @@
 
       <p class="pros-criteri">{{ 'HOME.PROS_CRITERI' | translate }}</p>
     </section>
+
+    <!-- Peu de l'app: informació secundària i preferències, fora de la navegació -->
+    <footer class="app-peu" *ngIf="isAppPage">
+      <nav class="app-peu-links" [attr.aria-label]="'HOME.MES_INFO' | translate">
+        <a [routerLink]="getNavUrl('/sobre-nosaltres')">{{ 'NAV.COMUNITAT_PROFESSIONALS' | translate }}</a>
+        <a [routerLink]="getNavUrl('/blog')">{{ 'NAV.BLOG_GUIES' | translate }}</a>
+        <a [routerLink]="getNavUrl('/termes')">{{ 'HOME.TERMES' | translate }}</a>
+        <a [routerLink]="getNavUrl('/privacitat')">{{ 'HOME.PRIVACITAT' | translate }}</a>
+      </nav>
+      <app-lang-picker></app-lang-picker>
+      <a class="app-peu-powered" href="https://jaumetur.es" target="_blank" rel="noopener">Powered by <span>jaumetur.es</span></a>
+    </footer>
 
     <ng-container *ngIf="!isAppPage">
     <!-- ============================================================== -->

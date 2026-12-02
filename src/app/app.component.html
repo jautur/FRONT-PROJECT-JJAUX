@@ -25,8 +25,9 @@
       </div>
 
       <!-- Enllaços ràpids visibles directament a la barra de dalt -->
-      <nav class="topbar-links-inline" [attr.aria-label]="'NAV.ENLLACS_RAPIDS' | translate">
-        <a *ngIf="!esEntornApp" [routerLink]="getNavUrl('/tasques-ofertes')" routerLinkActive="active-top-link" class="top-nav-link" [title]="'NAV.TASQUES_OFERTES' | translate">
+      <!-- Només a la web: a l'app aquests enllaços viuen al final de l'inici -->
+      <nav *ngIf="!esEntornApp" class="topbar-links-inline" [attr.aria-label]="'NAV.ENLLACS_RAPIDS' | translate">
+        <a [routerLink]="getNavUrl('/tasques-ofertes')" routerLinkActive="active-top-link" class="top-nav-link" [title]="'NAV.TASQUES_OFERTES' | translate">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
@@ -56,7 +57,7 @@
     <!-- Espai dret d'equilibri visual amb botó d'idioma i vista prèvia desplegable de perfil -->
     <div class="topbar-right">
       <!-- Botó selector d'idioma (EN | VA | ES) -->
-      <div class="lang-switcher-btn" title="Canviar idioma / Cambiar idioma / Change language">
+      <div *ngIf="!esEntornApp" class="lang-switcher-btn" title="Canviar idioma / Cambiar idioma / Change language">
         <span class="lang-globe-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
@@ -290,6 +291,7 @@
 
     <ng-template #bottomNavVisitant>
       <a
+        *ngIf="!esEntornApp"
         [routerLink]="getNavUrl('/blog')"
         class="bottom-nav-item"
         routerLinkActive="active-bottom-tab"

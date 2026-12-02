@@ -28,10 +28,12 @@ import { Resenya } from '../../models/resenya.model';
  * 4. Canviar la seva contrasenya d'accés de forma segura.
  * 5. Visualitzar l'historial complet de feines i valoracions de clients.
  */
+import { LangPickerComponent } from '../../shared/components/lang-picker/lang-picker.component';
+
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
+  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe, LangPickerComponent],
   templateUrl: './perfil.component.html',
   styleUrl: './perfil.component.css'
 })

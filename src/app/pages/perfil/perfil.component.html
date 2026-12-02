@@ -710,6 +710,15 @@
       <p class="subtitle">{{ 'PERFIL.NO_REVIEWS_DESC' | translate }}</p>
     </section>
   </section>
+  <!-- Preferències de l'app: l'idioma no ocupa la capçalera, es tria ací -->
+  <section class="perfil-preferencies" *ngIf="isOwnProfile" [attr.aria-label]="'PROFILE.PREFERENCIES' | translate">
+    <h2 class="perfil-preferencies-title">{{ 'PROFILE.PREFERENCIES' | translate }}</h2>
+    <div class="perfil-preferencies-row">
+      <span class="perfil-preferencies-label">{{ 'COMMON.IDIOMA' | translate }}</span>
+      <app-lang-picker></app-lang-picker>
+    </div>
+  </section>
+
   <!-- Sense menú lateral, el tancament de sessió viu al final del perfil propi -->
   <div class="perfil-sessio" *ngIf="isOwnProfile">
     <button type="button" class="btn-tancar-sessio" (click)="tancarSessio()">

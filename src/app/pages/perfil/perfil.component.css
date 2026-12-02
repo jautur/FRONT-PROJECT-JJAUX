@@ -1659,6 +1659,37 @@ input:focus, textarea:focus {
 }
 
 /* Tancar sessió: discret, al final del perfil propi (l'app no té menú lateral) */
+.perfil-preferencies {
+  max-width: 720px;
+  margin: 2rem auto 0;
+  padding: 1.1rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-card, rgba(0, 0, 0, 0.12));
+  background: var(--bg-surface, transparent);
+}
+
+.perfil-preferencies-title {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #475569);
+}
+
+.perfil-preferencies-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.perfil-preferencies-label {
+  font-weight: 700;
+  color: var(--color-text, #0f172a);
+}
+
 .perfil-sessio {
   display: flex;
   justify-content: center;
