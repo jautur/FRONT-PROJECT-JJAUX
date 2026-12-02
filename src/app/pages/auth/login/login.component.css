@@ -57,7 +57,7 @@ label,
   box-shadow: none;
   padding: 0;
   margin: 0;
-  color: #ff1744;
+  color: #ff6b82;
   font-size: 0.78rem;
   font-weight: 800;
   text-transform: none;
@@ -90,7 +90,7 @@ input:focus {
 button[type='submit'] {
   margin-top: 0.75rem;
   border: none;
-  background: #ff1744;
+  background: #d5002e;
   color: #ffffff;
   padding: 0.95rem 1rem;
   border-radius: 10px;
@@ -126,7 +126,7 @@ button[type='submit']:disabled {
   font-weight: 600;
 }
 .footer-hint a {
-  color: #ff1744;
+  color: #ff6b82;
   text-decoration: none;
   font-weight: 800;
   transition: all 0.15s ease;
@@ -373,7 +373,7 @@ button[type='submit']:disabled {
   box-shadow: none;
 }
 .btn-modal-submit {
-  background: #ff1744;
+  background: #d5002e;
   color: #ffffff;
   border: none;
   padding: 0.75rem 1.25rem;

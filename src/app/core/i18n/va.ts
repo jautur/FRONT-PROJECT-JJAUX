@@ -945,7 +945,12 @@ export const va = {
     "IOS_STEP_1": "Prem el botó de Compartir a Safari (a la barra inferior)",
     "IOS_STEP_2": "Desplaça cap avall i selecciona 'Afegir a pantalla d'inici'",
     "IOS_STEP_3": "Toca 'Afegir' a la cantonada superior dreta",
-    "IOS_CLOSE": "Entès"
+    "IOS_CLOSE": "Entès",
+"MANUAL_TITLE": "Pas a pas per crear l'accés directe:",
+"ANDROID_STEP_1": "Toca el menú ⋮ de Chrome (cantonada superior dreta)",
+"ANDROID_STEP_2": "Selecciona 'Instal·lar aplicació' o 'Afegir a la pantalla d'inici'",
+"ANDROID_STEP_3": "Confirma amb 'Instal·lar' o 'Afegir'",
+"STEP_OPEN": "Obre AVISA des de la nova icona de la pantalla d'inici"
   },
   "ERRORS": {
     "REQUIRED_FIELDS": "Cal emplenar tots els camps obligatoris.",

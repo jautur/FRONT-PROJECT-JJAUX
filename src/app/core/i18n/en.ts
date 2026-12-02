@@ -945,7 +945,12 @@ export const en = {
     "IOS_STEP_1": "Tap the Share button in Safari (at the bottom)",
     "IOS_STEP_2": "Scroll down and select 'Add to Home Screen'",
     "IOS_STEP_3": "Tap 'Add' in the top right corner",
-    "IOS_CLOSE": "Got it"
+    "IOS_CLOSE": "Got it",
+"MANUAL_TITLE": "Step by step to create the shortcut:",
+"ANDROID_STEP_1": "Tap Chrome's ⋮ menu (top right corner)",
+"ANDROID_STEP_2": "Select 'Install app' or 'Add to Home screen'",
+"ANDROID_STEP_3": "Confirm with 'Install' or 'Add'",
+"STEP_OPEN": "Open AVISA from the new icon on your home screen"
   },
   "ERRORS": {
     "REQUIRED_FIELDS": "Please fill in all required fields.",

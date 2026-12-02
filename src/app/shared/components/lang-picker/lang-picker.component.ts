@@ -57,7 +57,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe';
       transition: background 0.2s ease, color 0.2s ease;
     }
     .lang-picker-opt:hover { color: var(--color-text, #0f172a); }
-    .lang-picker-opt.active { background: #ff1744; color: #fff; }
+    .lang-picker-opt.active { background: #d5002e; color: #fff; }
     .lang-picker-opt:focus-visible { outline: 2px solid #ff1744; outline-offset: 2px; }
   `]
 })

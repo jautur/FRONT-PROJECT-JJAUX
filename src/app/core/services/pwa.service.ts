@@ -30,6 +30,9 @@ export class PwaService {
   /** Indica si l'usuari és a iOS Safari i no està en mode standalone */
   readonly isIosSafari = signal<boolean>(false);
 
+  /** Indica si l'usuari és a un navegador Android i no està en mode standalone */
+  readonly isAndroid = signal<boolean>(false);
+
   /** Controla la visibilitat del component o banner d'instal·lació */
   readonly showPrompt = signal<boolean>(false);
 
@@ -54,6 +57,10 @@ export class PwaService {
     const isIos = this.checkIfIosSafari();
     this.isIosSafari.set(isIos);
 
+    // Comprovació d'Android (la guia manual serveix encara que el navegador no llanci el prompt natiu)
+    const isAndroid = /android/i.test(window.navigator.userAgent);
+    this.isAndroid.set(isAndroid);
+
     // Escolta de l'esdeveniment Chromium / Android per a instal·lació immediata
     window.addEventListener('beforeinstallprompt', (e: Event) => {
       e.preventDefault();
@@ -77,8 +84,8 @@ export class PwaService {
       } catch {}
     });
 
-    // En iOS Safari, si no està instal·lat i no s'ha descartat recentment, mostrem la guia
-    if (isIos && !this.isDismissedRecently()) {
+    // En iOS Safari i Android, si no està instal·lat i no s'ha descartat recentment, mostrem la guia pas a pas
+    if ((isIos || isAndroid) && !this.isDismissedRecently()) {
       // Donem un petit respir de 2 segons perquè l'usuari vegi la pàgina abans de suggerir
       setTimeout(() => {
         if (!this.isStandalone()) {
