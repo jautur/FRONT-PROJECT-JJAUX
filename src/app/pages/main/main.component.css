@@ -2767,3 +2767,572 @@
       justify-content: center;
     }
   }
+
+  /* ================================================================== */
+  /* LANDING PÚBLICA (WEB /inici)                                        */
+  /* Estil de jaumetur.es/projectes/avisa: hero blau nit amb títol gegant,*/
+  /* etiquetes monoespaiades, botons píndola, franja roja i bandes a     */
+  /* tota l'amplada sobre fons paper.                                    */
+  /* ================================================================== */
+  .landing-mode {
+    --lp-navy: #1f2435;
+    --lp-red: #d4002e;
+    --lp-paper: #fffcf0;
+    --lp-ink: #050505;
+    --lp-lime: #e4ff00;
+    --lp-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --lp-max: 1200px;
+    background: var(--lp-paper);
+    overflow-x: clip;
+  }
+
+  .lp-mono {
+    font-family: var(--lp-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .lp-mono-red {
+    color: var(--lp-red);
+    margin: 0 0 0.75rem;
+  }
+
+  /* ---------- HERO ---------- */
+  .lp-hero {
+    background: var(--lp-navy);
+    color: #ffffff;
+    padding: calc(76px + env(safe-area-inset-top, 0px) + 3.5rem) 1.5rem 0;
+    overflow: hidden;
+  }
+
+  .lp-hero-inner {
+    width: min(var(--lp-max), 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 3rem;
+    align-items: end;
+  }
+
+  .lp-hero-copy {
+    padding-bottom: 3.5rem;
+  }
+
+  .lp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #ffffff;
+    margin: 0 0 1.25rem;
+  }
+
+  .lp-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+    animation: lpPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes lpPulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2); }
+    50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.05); }
+  }
+
+  .lp-title {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: clamp(5rem, 12.5vw, 9.5rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.85;
+    color: #ffffff;
+    margin: 0 0 1.5rem -0.04em;
+  }
+
+  .lp-subtitle {
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 0 0 1.1rem;
+    max-width: 22ch;
+  }
+
+  .lp-desc {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 52ch;
+    margin: 0 0 2rem;
+  }
+
+  .lp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .lp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 50px;
+    padding: 0.75rem 1.65rem;
+    border-radius: 9999px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .lp-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .lp-btn-red {
+    background: var(--lp-red);
+    border: 1px solid var(--lp-red);
+    color: #ffffff;
+    box-shadow: 0 10px 24px -10px rgba(212, 0, 46, 0.8);
+  }
+
+  .lp-btn-red:hover {
+    background: #b80028;
+  }
+
+  .lp-btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: #ffffff;
+  }
+
+  .lp-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #ffffff;
+  }
+
+  .lp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .lp-stats dt {
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 0.4rem;
+  }
+
+  .lp-stats dd {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  /* Maqueta del mòbil sobre l'arc roig */
+  .lp-visual {
+    position: relative;
+    height: 560px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .lp-arch {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(420px, 100%);
+    height: 470px;
+    background: var(--lp-red);
+    border-radius: 9999px 9999px 0 0;
+  }
+
+  .lp-phone {
+    position: relative;
+    width: 270px;
+    height: 520px;
+    margin-bottom: -40px;
+    background: #12151f;
+    border: 8px solid #2a2f40;
+    border-radius: 38px;
+    padding: 1rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+    transform: rotate(-4deg);
+    color: #ffffff;
+    font-size: 0.78rem;
+  }
+
+  .lp-phone-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.2rem 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .lp-phone-bar span {
+    font-weight: 900;
+    letter-spacing: 0.12em;
+  }
+
+  .lp-phone-bar i {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2a2f40;
+  }
+
+  .lp-phone-card {
+    background: #1e2433;
+    border-radius: 14px;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    border-top: 3px solid #ff1744;
+  }
+
+  .lp-chip {
+    align-self: flex-start;
+    font-family: var(--lp-mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: rgba(255, 23, 68, 0.16);
+    color: #ff8aa0;
+    padding: 0.15rem 0.45rem;
+    border-radius: 9999px;
+  }
+
+  .lp-phone-card strong {
+    font-size: 0.92rem;
+    color: #ffffff;
+  }
+
+  .lp-phone-card small,
+  .lp-offer-name small {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.68rem;
+  }
+
+  .lp-phone-label {
+    margin: 0.2rem 0 0;
+    font-family: var(--lp-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .lp-phone-offer {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #1e2433;
+    border-radius: 12px;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .lp-phone-offer.dim {
+    opacity: 0.55;
+  }
+
+  .lp-avatar {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #10b981;
+    color: #04241a;
+    font-weight: 900;
+    font-size: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lp-offer-name {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .lp-offer-price {
+    font-weight: 900;
+    color: #ff8aa0;
+  }
+
+  .lp-phone-cta {
+    background: #ff1744;
+    border-radius: 9999px;
+    text-align: center;
+    padding: 0.55rem;
+    font-weight: 800;
+  }
+
+  .lp-phone-nav {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.6rem 0 0.3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .lp-phone-nav i {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: #2a2f40;
+  }
+
+  .lp-phone-nav i.on {
+    background: #ff1744;
+  }
+
+  /* ---------- FRANJA ROJA ---------- */
+  .lp-band {
+    background: var(--lp-red);
+    color: #ffffff;
+    padding: 2.25rem 1.5rem;
+  }
+
+  .lp-band-inner {
+    width: min(var(--lp-max), 100%);
+    margin: 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .lp-band .lp-mono {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .lp-band-text {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  /* ---------- COM FUNCIONA ---------- */
+  .lp-how {
+    padding: 5.5rem 1.5rem 3rem;
+    scroll-margin-top: 76px;
+  }
+
+  .lp-how-inner {
+    width: min(var(--lp-max), 100%);
+    margin: 0 auto;
+  }
+
+  .lp-h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--lp-ink);
+    margin: 0 0 3rem;
+    max-width: 18ch;
+  }
+
+  .lp-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .lp-steps li {
+    border-top: 2px solid var(--lp-ink);
+    padding-top: 1.25rem;
+  }
+
+  .lp-step-n {
+    display: block;
+    color: var(--lp-red);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .lp-steps h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.6rem;
+    color: var(--lp-ink);
+  }
+
+  .lp-steps p {
+    margin: 0;
+    color: #4a4840;
+    line-height: 1.6;
+  }
+
+  /* ---------- SECCIONS EXISTENTS EN MODE LANDING ---------- */
+  /* El cos deixa de ser una columna amb caixes: contingut centrat i
+     algunes seccions convertides en bandes a tota l'amplada */
+  .landing-mode .dashboard-body {
+    width: 100%;
+    padding: 2rem 0 0;
+    background: transparent;
+    gap: 3.5rem;
+  }
+
+  .landing-mode .dashboard-body > * {
+    width: min(var(--lp-max), 100% - 3rem);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  .landing-mode .seo-feature-section {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 1rem 0;
+  }
+
+  .landing-mode .section-badge-tag,
+  .landing-mode .cta-tag,
+  .landing-mode .eyebrow-tag {
+    font-family: var(--lp-mono);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .landing-mode .dashboard-body > .app-sync-banner,
+  .landing-mode .dashboard-body > .cta-propaganda-banner,
+  .landing-mode .dashboard-body > .main-footer {
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding-left: max(1.5rem, calc((100% - var(--lp-max)) / 2));
+    padding-right: max(1.5rem, calc((100% - var(--lp-max)) / 2));
+  }
+
+  .landing-mode .dashboard-body > .app-sync-banner {
+    background: var(--lp-navy);
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .landing-mode .dashboard-body > .cta-propaganda-banner {
+    background: var(--lp-ink);
+    text-align: left;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .landing-mode .cta-propaganda-banner .cta-tag {
+    color: var(--lp-lime);
+  }
+
+  .landing-mode .cta-banner-content h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    max-width: 20ch;
+  }
+
+  .landing-mode .cta-banner-content p {
+    margin: 0 0 2.2rem;
+  }
+
+  .landing-mode .cta-propaganda-banner .cta-buttons-row {
+    justify-content: flex-start;
+  }
+
+  .landing-mode .cta-propaganda-banner .btn-cta-main,
+  .landing-mode .cta-propaganda-banner .btn-cta-secondary {
+    border-radius: 9999px;
+    min-height: 50px;
+    padding-inline: 1.65rem;
+  }
+
+  .landing-mode .cta-propaganda-banner .btn-cta-main {
+    background: var(--lp-red);
+    border-color: var(--lp-red);
+    box-shadow: none;
+  }
+
+  /* El peu queda enganxat a la banda negra, sense franja de fons entremig */
+  .landing-mode .dashboard-body > .main-footer {
+    background: var(--lp-navy);
+    margin-top: -3.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .lp-hero-inner {
+      grid-template-columns: 1fr;
+    }
+
+    /* En pantalles estretes la maqueta es retalla: queda el missatge net */
+    .lp-visual {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .lp-hero {
+      padding-top: calc(58px + env(safe-area-inset-top, 0px) + 2.25rem);
+    }
+
+    .lp-hero-copy {
+      padding-bottom: 2.5rem;
+    }
+
+    .lp-title {
+      font-size: clamp(4.2rem, 24vw, 6rem);
+    }
+
+    .lp-btn {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+
+    .lp-stats {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .lp-steps {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .lp-how {
+      padding-top: 3.5rem;
+    }
+
+    .lp-band-inner {
+      gap: 0.6rem;
+      flex-direction: column;
+    }
+  }
