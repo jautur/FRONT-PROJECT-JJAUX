@@ -12,7 +12,10 @@ import { webToAppGuard } from './core/guards/web-to-app.guard';
  * la mida del bundle inicial i accelerant notablement el temps de càrrega (FCP i TTI).
  */
 export const appRoutes: Routes = [
-  { path: '', pathMatch: 'full', canActivate: [pwaFlowGuard], redirectTo: 'inici' },
+  // El guard sempre retorna una redirecció (/inici, /app o /login). Angular no permet
+  // combinar redirectTo amb canActivate (NG04014 deixa l'app en blanc en mode dev),
+  // per això la ruta és buida i és el guard qui decideix on anar.
+  { path: '', pathMatch: 'full', canActivate: [pwaFlowGuard], children: [] },
   {
     path: 'inici',
     canActivate: [webToAppGuard],
