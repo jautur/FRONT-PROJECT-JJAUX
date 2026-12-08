@@ -51,6 +51,7 @@ export class PerfilComponent implements OnInit {
 
   /** Camps del formulari de canvi de contrasenya */
   passwordData = {
+    currentPassword: '',
     newPassword: '',
     confirmPassword: ''
   };
@@ -550,6 +551,11 @@ export class PerfilComponent implements OnInit {
 
     this.clearAlerts();
 
+    if (!this.passwordData.currentPassword) {
+      this.errorMessage = 'ERRORS.PASS_CURRENT_WRONG';
+      return;
+    }
+
     if (this.passwordData.newPassword.length < 6) {
       this.errorMessage = 'ERRORS.PASS_MIN_LENGTH';
       return;
@@ -562,16 +568,20 @@ export class PerfilComponent implements OnInit {
 
     this.changingPassword = true;
 
-    this.usuariService.changePassword(this.usuari.id, this.passwordData.newPassword).subscribe({
+    this.usuariService.changePassword(this.usuari.id, this.passwordData.currentPassword, this.passwordData.newPassword).subscribe({
       next: () => {
         this.changingPassword = false;
         this.successMessage = 'La contrasenya s’ha canviat satisfactòriament.';
+        this.passwordData.currentPassword = '';
         this.passwordData.newPassword = '';
         this.passwordData.confirmPassword = '';
       },
-      error: () => {
+      error: (err) => {
         this.changingPassword = false;
-        this.errorMessage = 'ERRORS.PASS_UPDATE_ERROR';
+        // 400: la contrasenya actual no és correcta; 429: massa intents (mateix límit que el login)
+        this.errorMessage = err?.status === 400 ? 'ERRORS.PASS_CURRENT_WRONG'
+          : err?.status === 429 ? 'ERRORS.PASS_TOO_MANY'
+          : 'ERRORS.PASS_UPDATE_ERROR';
       }
     });
   }
