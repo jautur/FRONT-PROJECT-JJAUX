@@ -586,6 +586,13 @@ export class AdminPanellComponent implements OnInit {
   }
 
   /**
+   * La contrasenya pròpia es canvia des del perfil, que demana l'actual: ací no s'ofereix.
+   */
+  esElMeuCompte(u: Usuari): boolean {
+    return u.id === this.authService.getCurrentUser()?.id;
+  }
+
+  /**
    * Obre el formulari modal perquè l'administrador assigne una nova contrasenya.
    * Privilegi d'administrador: no cal conèixer ni veure la contrasenya antiga.
    * @param u Usuari seleccionat

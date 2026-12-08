@@ -88,11 +88,12 @@ export class UsuariService {
   /**
    * Canvia la contrasenya de l'usuari autenticat.
    * @param userId Identificador de l'usuari
+   * @param currentPassword Contrasenya actual: el backend la exigeix per a canviar la pròpia
    * @param newPassword Nova contrasenya
    * @returns Observable amb la confirmació del servidor
    */
-  changePassword(userId: string, newPassword: string): Observable<string> {
-    return this.http.post<string>(`${this.authUrl}/canviar-contrasenya`, { userId, newPassword }, {
+  changePassword(userId: string, currentPassword: string, newPassword: string): Observable<string> {
+    return this.http.post<string>(`${this.authUrl}/canviar-contrasenya`, { userId, currentPassword, newPassword }, {
       responseType: 'text' as 'json'
     });
   }

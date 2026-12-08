@@ -536,6 +536,7 @@
                   {{ 'PERFIL.TITLE_OWN' | translate }}
                 </a>
                 <button
+                  *ngIf="!esElMeuCompte(u)"
                   type="button"
                   class="btn-sm btn-password"
                   (click)="obrirModalPassword(u)"
