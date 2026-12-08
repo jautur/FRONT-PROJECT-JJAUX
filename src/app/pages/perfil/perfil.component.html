@@ -220,6 +220,11 @@
 
         <form (ngSubmit)="onChangePassword()">
           <label>
+            {{ 'PERFIL.CURRENT_PASSWORD' | translate }}
+            <input type="password" [(ngModel)]="passwordData.currentPassword" name="currentPassword" required autocomplete="current-password" />
+          </label>
+
+          <label>
             {{ 'PERFIL.NEW_PASSWORD' | translate }}
             <input type="password" [(ngModel)]="passwordData.newPassword" name="newPassword" required minlength="6" placeholder="Mínim 6 caràcters" />
           </label>
